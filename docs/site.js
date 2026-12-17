@@ -12,7 +12,7 @@ if (grille) {
   };
   boutons.forEach(b => b.addEventListener("click", () => {
     const f = () => appliquer(b.dataset.f);
-    document.startViewTransition ? document.startViewTransition(f) : f();
+    document.startViewTransition ? document.startViewTransition(f).ready.catch(() => {}) : f();
   }));
 }
 

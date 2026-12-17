@@ -26,14 +26,19 @@ h1,h2,h3,.suite b,.mail{font-stretch:72%;font-weight:640;letter-spacing:-.025em;
 /* Accueil */
 .ouverture{padding-top:74px}
 .ouverture h1{padding:0 var(--g);font-size:17.600vw;line-height:.84;white-space:nowrap;font-stretch:74%;letter-spacing:-.04em}
-.chapo{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;flex-wrap:wrap;margin:clamp(20px,2.500vw,40px) var(--g) 0;padding-bottom:clamp(18px,2vw,30px);border-bottom:2px solid}
+.chapo{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;flex-wrap:wrap;margin:clamp(20px,2.500vw,40px) var(--g) 0}
 .chapo>p:first-child{flex:1 1 440px;max-width:34em;font-size:clamp(19px,1.700vw,27px);line-height:1.25;font-weight:500;text-wrap:pretty}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 .bouton{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border:2px solid;border-radius:99px;font-weight:600;transition:background .2s,color .2s}
 .bouton.plein,.bouton:hover{background:var(--noir);border-color:var(--noir);color:#fff}
 .bouton.plein:hover{background:var(--violet);border-color:var(--violet);color:#000}
-.oeuvre{overflow:hidden;aspect-ratio:1700/660;margin:0 var(--g)}
-.oeuvre img{margin-top:-18.900%}
+.ouverture{position:relative;display:flex;flex-direction:column;min-height:max(100svh,50vw);overflow:hidden}
+.ouverture>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ouverture h1,.chapo{position:relative}
+.scene{flex:1;min-height:clamp(340px,36vw,620px)}
+.scene svg{display:block;width:100%;height:100%}
+.vivante .scene svg{display:none}
+.bouton:not(.plein){background:var(--papier)}.bouton:not(.plein):hover{background:var(--noir)}
 
 .projets{padding:clamp(56px,8vw,130px) var(--g)}
 .tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(24px,3vw,48px)}
@@ -46,6 +51,7 @@ h1,h2,h3,.suite b,.mail{font-stretch:72%;font-weight:640;letter-spacing:-.025em;
 .mosaique li{grid-column:span 5}
 .mosaique li:nth-child(7n+1),.mosaique li:nth-child(7n+4){grid-column:span 7}
 .mosaique li:nth-child(7n+5),.mosaique li:nth-child(7n+6),.mosaique li:nth-child(7n){grid-column:span 4}
+.mosaique li:last-child:nth-child(7n+1){grid-column:1/-1}
 .cadre{display:block;overflow:hidden;height:clamp(320px,44vw,780px);background:#e6e6e6}
 .mosaique li:nth-child(7n+5) .cadre,.mosaique li:nth-child(7n+6) .cadre,.mosaique li:nth-child(7n) .cadre{height:clamp(300px,34vw,620px)}
 .cadre img{height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -55,7 +61,7 @@ h1,h2,h3,.suite b,.mail{font-stretch:72%;font-weight:640;letter-spacing:-.025em;
 .mosaique a:hover .bande{height:34px}
 .mosaique h3{margin-top:14px;font-size:clamp(30px,3.100vw,52px)}
 .mosaique p{margin-top:6px;font-size:17px}
-.mosaique.filtree li{grid-column:span 4}
+.mosaique.filtree li:nth-child(n){grid-column:span 4}
 .mosaique.filtree .cadre{height:clamp(300px,34vw,620px)}
 .mosaique li[hidden]{display:none}
 
@@ -160,8 +166,6 @@ details p{max-width:44em;margin-top:8px}
   .ouverture h1 span{display:block}
   .actions{width:100%}
   .bouton{flex:1 1 auto;justify-content:center;padding:0 18px}
-  .oeuvre{aspect-ratio:1/.92}
-  .oeuvre img{width:210%;max-width:none;margin-top:-39.700%}
   .filtres{flex-wrap:nowrap;max-width:none;margin:0 calc(-1*var(--g));padding:4px var(--g);overflow-x:auto;scrollbar-width:none}
   .filtres button{flex:none}
   .tete{display:block}.tete h2{margin-bottom:18px}

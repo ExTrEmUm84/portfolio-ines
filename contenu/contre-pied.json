@@ -32,7 +32,7 @@
     "encre": "#ffffff",
     "accent": "#e7e7e4"
   },
-  "couverture": 5,
+  "couverture": 3,
   "systeme": {
     "principe": "Un mot qui fait un pas de côté, un cadre qui regarde mieux.",
     "palette": [
@@ -89,5 +89,6 @@
       "Un seul cadre par image, posé sur la personne en mouvement.",
       "Le rouge interpelle, le vert nuit apaise : un seul des deux domine."
     ]
-  }
+  },
+  "vignette": 5
 }

@@ -13,17 +13,17 @@ MAIL = "inesdelplanque@outlook.com"
 TEL, TEL_AFFICHE = "+33645531560", "06 45 53 15 60"
 
 # Ordre de la grille d'accueil et du parcours « projet suivant »
-ORDRE = ["delta-festival-branding", "la-ruche", "octobre-rose", "delta-festival-signaletique", "filigrane", "enako", "moon-marseille",
+ORDRE = ["delta-festival-branding", "la-ruche", "octobre-rose", "delta-festival-signaletique", "contre-pied", "filigrane", "enako", "moon-marseille",
          "la-boite-collector", "omnidia", "blocos", "luxe-packshot", "sprite-en-fete", "multi-languages", "ici-la-bas"]
 # Construits mais absents de la grille, comme sur le site d'origine
-HORS_GRILLE = ["contre-pied", "ajn-archibook"]
+HORS_GRILLE = ["ajn-archibook"]
 
 FILTRES = {"branding": "Branding", "campagne": "Campagne", "evenement": "Événementiel", "packaging": "Packaging & merch",
            "digital": "Digital", "espace": "Scénographie", "editorial": "Édition & typo"}
 
 EXPERTISES = [
  ("Direction artistique", "Une idée forte, puis chaque support qui la raconte sans la diluer.", ["delta-festival-branding", "octobre-rose"]),
- ("Branding et design system", "Logo, palette, lettrages, motifs et règles d’usage : une marque qui tient partout.", ["la-ruche", "delta-festival-branding"]),
+ ("Branding et design system", "Logo, palette, lettrages, motifs et règles d’usage : une marque qui tient partout.", ["la-ruche", "delta-festival-branding", "contre-pied"]),
  ("Événementiel et signalétique", "Des lieux que l’on comprend au premier regard et que l’on a envie de photographier.", ["delta-festival-signaletique", "filigrane"]),
  ("Campagne, print et motion", "De l’affiche au format animé, une même accroche visuelle pour la rue et pour l’écran.", ["octobre-rose", "sprite-en-fete", "luxe-packshot"]),
  ("Packaging et merchandising", "Des objets que l’on prend en main, que l’on garde et que l’on porte.", ["enako", "la-ruche", "moon-marseille"]),
@@ -109,7 +109,7 @@ def carte(s):
     c = C[s]
     v = VIGNETTES.get(s)
     if not v:
-        it = G[s]["items"][c["couverture"] - 1]; v = dict(img=it["img"], w0=it["w0"], h0=it["h0"])
+        it = G[s]["items"][c.get("vignette", c["couverture"]) - 1]; v = dict(img=it["img"], w0=it["w0"], h0=it["h0"])
     return f"""<li data-f="{' '.join(c['filtres'])}" style="view-transition-name:c-{s}"><a href="projets/{s}.html">
 <span class="cadre">{image(v["img"], v["w0"], v["h0"], "", "", "(max-width:760px) 94vw, 56vw")}</span>{bande(c)}
 <h3>{escape(c["titre"])}</h3><p>{escape(c["discipline"])}</p></a></li>"""
@@ -127,7 +127,7 @@ def accueil():
 <h1>Inès <span>Delplanque</span></h1>
 <div class="chapo"><p>Directrice artistique et designer graphique freelance. Je crée des univers de marque qui se voient de loin et se retiennent longtemps.</p>
 <p class="actions"><a class="bouton plein" href="#projets">Voir les projets</a><a class="bouton" href="mailto:{MAIL}">Me confier un projet</a></p></div>
-<div class="oeuvre"><img src="img/accueil.webp" width="1700" height="992" alt="" fetchpriority="high"></div>
+<div class="scene"><svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="#a04fff"><circle cx="216" cy="290" r="165"/><ellipse cx="576" cy="313" rx="275" ry="143" transform="rotate(-22 576 313)"/><ellipse cx="921" cy="258" rx="253" ry="88" transform="rotate(65 921 258)"/><ellipse cx="1195" cy="280" rx="115" ry="242"/></svg></div>
 </section>
 <section class="projets" id="projets">
 <div class="tete"><h2>Projets</h2><div class="filtres" role="group" aria-label="Filtrer par expertise">{boutons}</div></div>
@@ -145,7 +145,8 @@ def accueil():
 <p>Mon travail puise souvent dans le passé : objets oubliés, souvenirs de famille, images vintage. J’en fais une nostalgie joyeuse, au service de projets bien d’aujourd’hui. Curieuse et engagée, j’avance avec réflexion, intuition et sensibilité.</p></div>
 <div class="coord"><a class="mail" href="mailto:{MAIL}">{MAIL}</a>
 <p><a href="tel:{TEL}">{TEL_AFFICHE}</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a href="{INSTA}" target="_blank" rel="noopener">Instagram</a><span>Lille et Nice</span></p></div>
-</footer>""", classe="accueil")
+</footer>
+<script src="ouverture.js"></script>""", classe="accueil")
 
 
 def rangees(items, cible=2.3):
