@@ -1,0 +1,126 @@
+{
+  "titre": "Omnidia",
+  "discipline": "Scénographie & identité d’exposition",
+  "filtres": ["espace", "evenement"],
+  "accroche": "Des vitrines qui transforment la lumière de Lille en terrain d’entente.",
+  "enjeu": "Parler de cohabitation dans les vitrines de Station V, à Lille, pour une exposition prévue de septembre à décembre 2024. Il fallait capter le regard depuis la rue et donner envie de s’approcher.",
+  "parti_pris": "L’Omnidia centrale se compose de chemins qui s’entrelacent comme un labyrinthe, en quête d’équilibre et de paix. Autour d’elle, des formes toutes différentes apprennent à vivre ensemble.",
+  "deploiement": "Les formes translucides colorent les vitres et jouent avec la ville en arrière-plan. Lettres suspendues, silhouettes tramées et grands aplats rythment les vitrines, du trottoir jusqu’à l’intérieur.",
+  "competences": [
+    "Scénographie",
+    "Design d’espace",
+    "Vitrophanie",
+    "Identité d’exposition",
+    "Signalétique",
+    "Installation in situ",
+    "Narration visuelle"
+  ],
+  "livrables": [
+    "Vitrines d’exposition",
+    "Titre en lettres suspendues",
+    "Adhésifs translucides",
+    "Silhouettes tramées",
+    "Modules colorés suspendus"
+  ],
+  "anglais": "Omnidia explores coexistence in the windows of Station V in Lille, for an exhibition scheduled from September to December 2024. At its centre, paths weave together like a labyrinth, a search for balance and peace. The shapes around it stand for diversity and show how differences can live in harmony. Translucent colours turn the glass into a filter on the city, while suspended letters and halftone figures give each window its own rhythm, from the pavement to the space inside.",
+  "theme": {
+    "fond": "#00d0fd",
+    "encre": "#10131a",
+    "accent": "#fc5700"
+  },
+  "vignette": {
+    "fichier": "vignette-omnidia.webp",
+    "largeur": 1280,
+    "hauteur": 1706
+  },
+  "couverture": "omnidia-04.webp",
+  "visuels": [
+    {
+      "fichier": "omnidia-01.webp",
+      "largeur": 1280,
+      "hauteur": 1706
+    },
+    {
+      "fichier": "omnidia-02.webp",
+      "largeur": 1280,
+      "hauteur": 1706
+    },
+    {
+      "fichier": "omnidia-03.webp",
+      "largeur": 1280,
+      "hauteur": 1706
+    },
+    {
+      "fichier": "omnidia-04.webp",
+      "largeur": 1280,
+      "hauteur": 1706
+    },
+    {
+      "fichier": "omnidia-05.webp",
+      "largeur": 2048,
+      "hauteur": 1175
+    },
+    {
+      "fichier": "omnidia-06.webp",
+      "largeur": 1280,
+      "hauteur": 1706
+    }
+  ],
+  "systeme": {
+    "principe": "Des formes différentes, des couleurs transparentes, et la ville qui passe au travers.",
+    "palette": [
+      {
+        "nom": "Cyan",
+        "hex": "#00d0fd",
+        "role": "Grands aplats sur vitre"
+      },
+      {
+        "nom": "Bleu profond",
+        "hex": "#004cf9",
+        "role": "Superpositions"
+      },
+      {
+        "nom": "Vert vif",
+        "hex": "#00bd00",
+        "role": "Formes végétales"
+      },
+      {
+        "nom": "Jaune",
+        "hex": "#e4d200",
+        "role": "Lumière"
+      },
+      {
+        "nom": "Orange",
+        "hex": "#fc5700",
+        "role": "Point chaud"
+      }
+    ],
+    "lettrage": {
+      "titre": "Le titre suspendu",
+      "note": "Des capitales sans empattement, isolées sur des plaques transparentes qui se répondent en profondeur.",
+      "image": "ds-omnidia-1.webp"
+    },
+    "motifs": [
+      {
+        "titre": "La transparence",
+        "note": "Les couleurs se croisent et filtrent la ville sans jamais la cacher.",
+        "image": "ds-omnidia-2.webp"
+      },
+      {
+        "titre": "L’étoile",
+        "note": "Un signe simple, tout en rayons, qui se repère de loin.",
+        "image": "ds-omnidia-3.webp"
+      },
+      {
+        "titre": "La silhouette tramée",
+        "note": "Une figure humaine en gros points, pour ramener l’échelle du passant.",
+        "image": "ds-omnidia-4.webp"
+      }
+    ],
+    "regles": [
+      "Les couleurs restent translucides : la rue fait partie de l’image.",
+      "Aucune forme ne se répète à l’identique côte à côte.",
+      "Le titre se lit de loin, les détails se découvrent de près."
+    ]
+  }
+}

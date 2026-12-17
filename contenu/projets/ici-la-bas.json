@@ -1,0 +1,127 @@
+{
+  "titre": "Ici Là-Bas",
+  "discipline": "Direction artistique d’exposition & édition",
+  "filtres": ["espace", "editorial"],
+  "accroche": "Une citation, une encre orange fluo, et les mots prennent toute la place.",
+  "enjeu": "Tout part d’une phrase : « Tenter, braver, persister, persévérer, s’être fidèle à soi-même… ». Patrick Boucheron la reprend à Victor Hugo dans sa leçon inaugurale au Collège de France, et il fallait lui donner un corps.",
+  "parti_pris": "Sur l’affiche A0, la typographie fait tout le travail. Une trame orange fluo sérigraphiée vient la bousculer et lui donner du rythme. La carte A6 raconte la construction, comme un parcours qui invite à s’évader.",
+  "deploiement": "Le projet passe du très grand au très petit : affiche au mur, cartes à prendre en main, enveloppe en papier calque. La trame gagne aussi la vitre et la table, et relie tous les supports entre eux.",
+  "competences": [
+    "Direction artistique",
+    "Design d’exposition",
+    "Composition typographique",
+    "Design éditorial",
+    "Sérigraphie",
+    "Print grand format",
+    "Suite graphique multi-formats"
+  ],
+  "livrables": [
+    "Affiche A0 sérigraphiée",
+    "Carte postale A6",
+    "Série de cartes",
+    "Enveloppe en calque",
+    "Accrochage mural",
+    "Composition sur vitre"
+  ],
+  "anglais": "It starts with a line by Victor Hugo, quoted by Patrick Boucheron in his inaugural lecture at the Collège de France: try, dare, persist, persevere, stay true to yourself. On the A0 poster, type does all the work, shaken up by a fluorescent orange silkscreen pattern. The A6 postcard explores the idea of construction as a graphic journey. From wall to window to tracing paper envelope, the same pattern ties every format together, from the very large to the very small.",
+  "theme": {
+    "fond": "#f6540d",
+    "encre": "#0f100d",
+    "accent": "#cfd4d3"
+  },
+  "vignette": {
+    "fichier": "ici-la-bas-06.webp",
+    "largeur": 4032,
+    "hauteur": 3024
+  },
+  "couverture": "ici-la-bas-06.webp",
+  "visuels": [
+    {
+      "fichier": "ici-la-bas-01.webp",
+      "largeur": 800,
+      "hauteur": 1000
+    },
+    {
+      "fichier": "ici-la-bas-02.webp",
+      "largeur": 1240,
+      "hauteur": 1748
+    },
+    {
+      "fichier": "ici-la-bas-03.webp",
+      "largeur": 3024,
+      "hauteur": 4032
+    },
+    {
+      "fichier": "ici-la-bas-04.webp",
+      "largeur": 1080,
+      "hauteur": 1350
+    },
+    {
+      "fichier": "ici-la-bas-05.webp",
+      "largeur": 1080,
+      "hauteur": 1350
+    },
+    {
+      "fichier": "ici-la-bas-06.webp",
+      "largeur": 4032,
+      "hauteur": 3024
+    }
+  ],
+  "systeme": {
+    "principe": "Du noir, du papier, et une trame orange qui circule d’un support à l’autre.",
+    "palette": [
+      {
+        "nom": "Orange fluo",
+        "hex": "#f6540d",
+        "role": "Couleur signal, encre de la trame"
+      },
+      {
+        "nom": "Noir dense",
+        "hex": "#0f100d",
+        "role": "Lettres et images"
+      },
+      {
+        "nom": "Papier",
+        "hex": "#cfd4d3",
+        "role": "Fond et respiration"
+      },
+      {
+        "nom": "Rose vif",
+        "hex": "#fc40a8",
+        "role": "Contrepoint sur une carte"
+      },
+      {
+        "nom": "Bleu franc",
+        "hex": "#0371bb",
+        "role": "Accent rare"
+      }
+    ],
+    "lettrage": {
+      "titre": "Romaines géantes",
+      "note": "Des capitales à empattements, très contrastées, agrandies jusqu’à devenir des formes.",
+      "image": "ds-ici-la-bas-1.webp"
+    },
+    "motifs": [
+      {
+        "titre": "La trame",
+        "note": "Des carrés orange qui s’assemblent et se dispersent, comme un chantier en cours.",
+        "image": "ds-ici-la-bas-2.webp"
+      },
+      {
+        "titre": "Le calque",
+        "note": "L’enveloppe laisse deviner les cartes et ajoute une couche à l’image.",
+        "image": "ds-ici-la-bas-3.webp"
+      },
+      {
+        "titre": "La carte A6",
+        "note": "Une image tramée, une couleur, quelques mots. Rien de plus.",
+        "image": "ds-ici-la-bas-4.webp"
+      }
+    ],
+    "regles": [
+      "Une seule couleur vive par composition, le noir fait le reste.",
+      "La trame traverse le format, elle ne sert jamais de cadre.",
+      "Les mots passent en premier, l’image les accompagne."
+    ]
+  }
+}

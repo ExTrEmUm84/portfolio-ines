@@ -1,3 +1,6 @@
+dist/
+node_modules/
 version-fidele/
 __pycache__/
 .DS_Store
+.ruff_cache/

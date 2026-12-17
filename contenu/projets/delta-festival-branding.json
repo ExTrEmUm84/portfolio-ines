@@ -1,0 +1,154 @@
+{
+  "titre": "Delta Festival 2026",
+  "discipline": "Identité visuelle événementielle",
+  "filtres": ["branding", "evenement", "campagne"],
+  "accroche": "Le Carnaval de Rio débarque à Marseille, en version psychédélique.",
+  "enjeu": "L’édition 2026 du Delta Festival se place sous le thème du Carnaval de Rio. Il fallait une identité aussi débordante que la fête, et reconnaissable sur tous les supports.",
+  "parti_pris": "Un univers psychédélique, organique et immersif. Un logotype jaune qui ondule, un masque végétal électrique, deux mains qui forment un delta. L’exubérance tient grâce à un signe simple et à une palette très contrastée.",
+  "deploiement": "L’identité vit sur l’affiche de programmation, le panneau grand format, l’écran de métro et le mobile. Elle se prolonge dans les billets, les bracelets d’accès et les drapeaux.",
+  "competences": [
+    "Branding",
+    "Direction artistique",
+    "Création de logotype",
+    "Illustration",
+    "Affichage grand format",
+    "Design de système visuel",
+    "Déclinaison print et digital"
+  ],
+  "livrables": [
+    "Logotype",
+    "Emblème",
+    "Affiche de programmation",
+    "Panneaux d’affichage",
+    "Écran de métro",
+    "Billets",
+    "Bracelets d’accès",
+    "Drapeaux"
+  ],
+  "anglais": "The 2026 edition of Delta Festival takes the Rio Carnival as its theme. It called for an identity as overflowing as the party itself, and recognisable on every surface. The answer is a psychedelic, organic and immersive world: a rippling yellow logotype, an electric botanical mask, two hands forming a delta. A simple sign and a high-contrast palette hold the exuberance together, from line-up poster, billboard and subway screen to tickets, access wristbands and flags.",
+  "theme": {
+    "fond": "#0d410e",
+    "encre": "#fdd002",
+    "accent": "#02fc04"
+  },
+  "vignette": {
+    "fichier": "vignette-delta-festival-branding.webp",
+    "largeur": 2160,
+    "hauteur": 1524
+  },
+  "couverture": "delta-festival-branding-01.webp",
+  "visuels": [
+    {
+      "fichier": "delta-festival-branding-01.webp",
+      "largeur": 2160,
+      "hauteur": 2700
+    },
+    {
+      "fichier": "delta-festival-branding-02.webp",
+      "largeur": 1080,
+      "hauteur": 1350
+    },
+    {
+      "fichier": "delta-festival-branding-03.webp",
+      "largeur": 1667,
+      "hauteur": 1667
+    },
+    {
+      "fichier": "delta-festival-branding-04.webp",
+      "largeur": 3000,
+      "hauteur": 4500
+    },
+    {
+      "fichier": "delta-festival-branding-05.webp",
+      "largeur": 4000,
+      "hauteur": 3000
+    },
+    {
+      "fichier": "delta-festival-branding-06.webp",
+      "largeur": 1472,
+      "hauteur": 906
+    },
+    {
+      "fichier": "delta-festival-branding-07.webp",
+      "largeur": 2400,
+      "hauteur": 1350
+    },
+    {
+      "fichier": "delta-festival-branding-08.webp",
+      "largeur": 1472,
+      "hauteur": 2208
+    },
+    {
+      "fichier": "delta-festival-branding-09.webp",
+      "largeur": 1024,
+      "hauteur": 1024
+    },
+    {
+      "fichier": "delta-festival-branding-10.webp",
+      "largeur": 2252,
+      "hauteur": 1440
+    }
+  ],
+  "systeme": {
+    "principe": "Un signe très simple au centre, une jungle de formes tout autour.",
+    "palette": [
+      {
+        "nom": "Jaune carnaval",
+        "hex": "#fdd002",
+        "role": "Logotype"
+      },
+      {
+        "nom": "Vert électrique",
+        "hex": "#02fc04",
+        "role": "Illustration"
+      },
+      {
+        "nom": "Vert jungle",
+        "hex": "#0d410e",
+        "role": "Fonds"
+      },
+      {
+        "nom": "Bleu nuit",
+        "hex": "#04046d",
+        "role": "Contraste"
+      },
+      {
+        "nom": "Bleu fête",
+        "hex": "#0709d1",
+        "role": "Aplats"
+      },
+      {
+        "nom": "Cyan plume",
+        "hex": "#01b9e9",
+        "role": "Éclats"
+      }
+    ],
+    "lettrage": {
+      "titre": "Un logotype qui danse",
+      "note": "Capitales dessinées, gonflées et ondulantes. Les deux mots s’emboîtent pour former un seul bloc.",
+      "image": "ds-delta-festival-branding-1.webp"
+    },
+    "motifs": [
+      {
+        "titre": "L’emblème",
+        "note": "Deux mains se rejoignent et dessinent un delta. Il fonctionne seul, même en très petit.",
+        "image": "ds-delta-festival-branding-2.webp"
+      },
+      {
+        "titre": "Le masque végétal",
+        "note": "Plumes et feuilles en symétrie : la pièce centrale de l’affiche.",
+        "image": "ds-delta-festival-branding-3.webp"
+      },
+      {
+        "titre": "Le damier",
+        "note": "Motif des bracelets, recoloré pour distinguer chaque accès.",
+        "image": "ds-delta-festival-branding-4.webp"
+      }
+    ],
+    "regles": [
+      "Le logotype reste jaune sur fond sombre.",
+      "L’illustration se construit en symétrie.",
+      "Une couleur dominante par niveau d’accès."
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+<main id="contenu">
+  <section class="couv">
+    <div>
+      <p class="disc">$discipline</p>
+      <h1>$titre</h1>
+      <p class="accroche">$accroche</p>
+    </div>
+    <div class="visuel" style="view-transition-name: c-$slug">$couverture</div>
+  </section>
+  <section class="recit">
+    <div class="temps">
+      <div>
+        <h2>L’enjeu</h2>
+        <p>$enjeu</p>
+      </div>
+      <div>
+        <h2>Le parti pris</h2>
+        <p>$parti_pris</p>
+      </div>
+      <div>
+        <h2>Le déploiement</h2>
+        <p>$deploiement</p>
+      </div>
+    </div>
+    <div class="fiche">
+      <div>
+        <h2>Compétences</h2>
+        <ul>$competences</ul>
+      </div>
+      <div>
+        <h2>Livrables</h2>
+        <ul>$livrables</ul>
+      </div>
+    </div>
+    <details lang="en">
+      <summary>Read in English</summary>
+      <p>$anglais</p>
+    </details>
+  </section>
+  <section class="systeme" aria-labelledby="ds">
+    <div class="ds-tete">
+      <h2 id="ds">Le design system</h2>
+      <p>$principe</p>
+    </div>
+    <div class="ds-duo">
+      <div class="ds-let">
+        <h3>Typographie</h3>
+        $lettrage
+      </div>
+      <div class="ds-mot">
+        <h3>Formes et motifs</h3>
+        <div class="m$nombre_motifs">$motifs</div>
+      </div>
+    </div>
+    <h3>Couleurs</h3>
+    <ul class="palette">$palette</ul>
+    $duos
+    $supports
+    <h3>Règles d’usage</h3>
+    <ul class="regles">$regles</ul>
+  </section>
+  <section class="galerie" aria-label="Visuels du projet">$galerie</section>
+</main>
+<a class="suite" href="$suite_lien" style="--fond: $suite_fond; --encre: $suite_encre">
+  <span>$suite_mention</span>
+  <b>$suite_titre</b>
+  <span>$suite_discipline</span>
+</a>

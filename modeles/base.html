@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>$titre</title>
+    $robots
+    <meta name="description" content="$description" />
+    <link rel="icon" href="${base}favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="${base}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="$base$css" />
+  </head>
+  <body class="$classe" style="$style">
+    <a class="evite" href="#contenu">Aller au contenu</a>
+    <header class="barre">
+      <a class="nom" href="${base}index.html">$nom</a>
+      <nav aria-label="Principale">
+        <a href="${base}index.html#projets">Projets</a>
+        <a class="large" href="${base}index.html#expertises">Expertises</a>
+        <a class="large" href="${base}index.html#apropos">À propos</a>
+        <a class="contact" href="mailto:$mail">Contact</a>
+      </nav>
+    </header>
+    $contenu
+    $scripts
+  </body>
+</html>

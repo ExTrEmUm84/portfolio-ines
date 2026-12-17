@@ -1,0 +1,122 @@
+{
+  "titre": "Contre-Pied",
+  "discipline": "Identité de marque & campagne",
+  "filtres": ["branding", "campagne"],
+  "accroche": "Et si bouger était juste un plaisir ? Le sport comme vous l’aimez.",
+  "enjeu": "Depuis l’enfance, le sport rime avec classements, médailles et records. Contre-Pied défend l’inverse : un sport simple, instinctif, qui n’a pas besoin d’objectifs pour exister.",
+  "parti_pris": "Le logotype se décale, comme un pas de côté. Un cadre fin isole un geste du quotidien et lui rend son vrai nom : marcher, c’est déjà randonner. Le ton reste direct et bienveillant.",
+  "deploiement": "L’identité s’affiche sur une enseigne, un chevalet, des panneaux muraux et les réseaux sociaux. En vidéo, le cadre suit le mouvement et devient la signature de la marque.",
+  "competences": [
+    "Identité de marque",
+    "Création de logotype",
+    "Conception-rédaction",
+    "Campagne d’affichage",
+    "Social media",
+    "Motion design"
+  ],
+  "livrables": [
+    "Logotype",
+    "Signature de marque",
+    "Chevalet",
+    "Enseigne",
+    "Panneaux muraux",
+    "Profil social media",
+    "Vidéo"
+  ],
+  "anglais": "What if moving wasn’t a competition, but simply a pleasure? We grow up with rankings, medals and records. Contre-Pied takes the opposite step and stands for sport that is simple, instinctive and free of goals. The logotype shifts sideways, true to its name. A thin frame singles out an everyday gesture and gives it the credit it deserves: walking is already hiking. The identity runs across signage, wall panels, social media and video, where the frame becomes the brand’s signature.",
+  "theme": {
+    "fond": "#ca0600",
+    "encre": "#ffffff",
+    "accent": "#e7e7e4"
+  },
+  "vignette": {
+    "fichier": "contre-pied-05.webp",
+    "largeur": 4500,
+    "hauteur": 3000
+  },
+  "couverture": "contre-pied-03.webp",
+  "visuels": [
+    {
+      "fichier": "contre-pied-01.mp4",
+      "largeur": 600,
+      "hauteur": 338
+    },
+    {
+      "fichier": "contre-pied-02.webp",
+      "largeur": 736,
+      "hauteur": 1308
+    },
+    {
+      "fichier": "contre-pied-03.webp",
+      "largeur": 3067,
+      "hauteur": 4600
+    },
+    {
+      "fichier": "contre-pied-04.webp",
+      "largeur": 4500,
+      "hauteur": 3000
+    },
+    {
+      "fichier": "contre-pied-05.webp",
+      "largeur": 4500,
+      "hauteur": 3000
+    }
+  ],
+  "systeme": {
+    "principe": "Un mot qui fait un pas de côté, un cadre qui regarde mieux.",
+    "palette": [
+      {
+        "nom": "Rouge départ",
+        "hex": "#ca0600",
+        "role": "Couleur de marque"
+      },
+      {
+        "nom": "Vert nuit",
+        "hex": "#1a2c2f",
+        "role": "Fond calme"
+      },
+      {
+        "nom": "Bleu bassin",
+        "hex": "#1e6b6d",
+        "role": "Univers photo"
+      },
+      {
+        "nom": "Blanc cassé",
+        "hex": "#e7e7e4",
+        "role": "Logotype et textes"
+      },
+      {
+        "nom": "Brique",
+        "hex": "#d18244",
+        "role": "Note chaude"
+      }
+    ],
+    "lettrage": {
+      "titre": "Le logotype décalé",
+      "note": "Des capitales larges et solides, coupées puis décalées. Le O et le N se collent, comme deux pieds.",
+      "image": "ds-contre-pied-1.webp"
+    },
+    "motifs": [
+      {
+        "titre": "La version horizontale",
+        "note": "Deux lignes en escalier, et la signature glissée dans le creux.",
+        "image": "ds-contre-pied-2.webp"
+      },
+      {
+        "titre": "Le cadre",
+        "note": "Un filet fin isole le geste. Une courte légende le renomme.",
+        "image": "ds-contre-pied-3.webp"
+      },
+      {
+        "titre": "Le profil social",
+        "note": "Les initiales CP dans un rond clair, lisibles en tout petit.",
+        "image": "ds-contre-pied-4.webp"
+      }
+    ],
+    "regles": [
+      "Le logotype reste toujours décalé, jamais aligné au carré.",
+      "Un seul cadre par image, posé sur la personne en mouvement.",
+      "Le rouge interpelle, le vert nuit apaise : un seul des deux domine."
+    ]
+  }
+}

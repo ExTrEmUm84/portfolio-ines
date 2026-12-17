@@ -1,10 +1,41 @@
 # Portfolio d'Inès Delplanque
 
-Site statique publié depuis `docs/` avec GitHub Pages.
+Site statique sans framework. Un script Python assemble les contenus et les modèles dans `dist/`.
 
-- Textes et design systems : `contenu/<projet>.json`
-- Galeries : `galeries.json`, images dans `docs/img/`
-- Styles et script : `docs/style.css`, `docs/site.js`
-- Reconstruire : `python3 build.py`
+## Structure
 
-Police Archivo sous licence SIL Open Font. Visuels © Inès Delplanque.
+| Emplacement                 | Rôle                                                        |
+| --------------------------- | ----------------------------------------------------------- |
+| `contenu/site.json`         | Accueil, à propos, contact, expertises, ordre des projets   |
+| `contenu/projets/*.json`    | Textes, couleurs, visuels et design system de chaque projet |
+| `public/img/`               | Photos et vidéos                                            |
+| `public/css/`, `public/js/` | Styles et interactions                                      |
+| `modeles/`                  | Structure HTML des pages                                    |
+| `build.py`                  | Vérifie les contenus et génère le site                      |
+
+## Commandes
+
+Python 3.12 ou plus récent suffit pour construire le site.
+
+```bash
+python3 build.py
+python3 -m http.server 8000 --directory dist
+```
+
+Les contrôles de qualité demandent Node.js et Ruff.
+
+```bash
+npm install
+npm run lint
+ruff check build.py
+```
+
+## Mise en ligne
+
+Chaque modification de la branche `main` lance `.github/workflows/publier.yml`, qui construit et publie le site sur GitHub Pages. Si un contenu comporte une erreur, la version en ligne reste inchangée et le message s'affiche dans l'onglet Actions.
+
+Pour un autre hébergeur, construire le site puis envoyer le contenu de `dist/`.
+
+## Droits
+
+Visuels et textes © Inès Delplanque. Police Archivo sous licence SIL Open Font.

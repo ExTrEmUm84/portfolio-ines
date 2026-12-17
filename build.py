@@ -1,260 +1,473 @@
-#!/usr/bin/env python3
-"""Construit le site dans docs/ : python3 build.py
-Textes et design systems : contenu/<projet>.json. Images des galeries : galeries.json."""
-import hashlib, json, math, pathlib, re, sys
+import hashlib
+import json
+import math
+import re
+import shutil
+import sys
 from html import escape
+from pathlib import Path
+from string import Template
 
-ICI = pathlib.Path(__file__).parent
-SITE = ICI / "docs"
-G = json.loads((ICI / "galeries.json").read_text(encoding="utf-8"))
-INSTA = "https://www.instagram.com/graph.ines/"
-LINKEDIN = "https://www.linkedin.com/in/ines-delplanque-87419524b/"
-MAIL = "inesdelplanque@outlook.com"
-TEL, TEL_AFFICHE = "+33645531560", "06 45 53 15 60"
+RACINE = Path(__file__).parent
+CONTENU = RACINE / "contenu"
+MODELES = RACINE / "modeles"
+PUBLIC = RACINE / "public"
+SORTIE = RACINE / "dist"
 
-# Ordre de la grille d'accueil et du parcours « projet suivant »
-ORDRE = ["delta-festival-branding", "la-ruche", "octobre-rose", "delta-festival-signaletique", "contre-pied", "filigrane", "enako", "moon-marseille",
-         "la-boite-collector", "omnidia", "blocos", "luxe-packshot", "sprite-en-fete", "multi-languages", "ici-la-bas"]
-# Construits mais absents de la grille, comme sur le site d'origine
-HORS_GRILLE = ["ajn-archibook"]
+CONTRASTE_MINIMUM = 4.5
+LARGEUR_MAX_IMAGE = 1400
+LARGEUR_PETITE_IMAGE = 700
+PROPORTION_RANGEE = 2.3
+VISUELS_MAX_PAR_RANGEE = 4
+DUOS_MAX = 4
+SUPPORTS_MIN = 4
+SUPPORTS_MAX = 6
 
-FILTRES = {"branding": "Branding", "campagne": "Campagne", "evenement": "Événementiel", "packaging": "Packaging & merch",
-           "digital": "Digital", "espace": "Scénographie", "editorial": "Édition & typo"}
-
-EXPERTISES = [
- ("Direction artistique", "Une idée forte, puis chaque support qui la raconte sans la diluer.", ["delta-festival-branding", "octobre-rose"]),
- ("Branding et design system", "Logo, palette, lettrages, motifs et règles d’usage : une marque qui tient partout.", ["la-ruche", "delta-festival-branding", "contre-pied"]),
- ("Événementiel et signalétique", "Des lieux que l’on comprend au premier regard et que l’on a envie de photographier.", ["delta-festival-signaletique", "filigrane"]),
- ("Campagne, print et motion", "De l’affiche au format animé, une même accroche visuelle pour la rue et pour l’écran.", ["octobre-rose", "sprite-en-fete", "luxe-packshot"]),
- ("Packaging et merchandising", "Des objets que l’on prend en main, que l’on garde et que l’on porte.", ["enako", "la-ruche", "moon-marseille"]),
- ("UI et webdesign", "Des interfaces avec du caractère, pensées pour l’ordinateur et le mobile.", ["la-boite-collector"]),
- ("Scénographie", "Le graphisme sort de la page et occupe l’espace, la vitrine, la lumière.", ["omnidia", "filigrane", "ici-la-bas"]),
- ("Création typographique", "Des lettres dessinées sur mesure quand aucune autre ne convient.", ["blocos", "multi-languages"]),
-]
-
-C = {s: json.loads((ICI / "contenu" / f"{s}.json").read_text(encoding="utf-8")) for s in ORDRE + HORS_GRILLE}
-VIGNETTES = {c["slug"]: c for c in G["_grille"]}
-
-
-def v(f):
-    """Adresse d'un fichier avec son empreinte : le navigateur ne mélange jamais deux versions."""
-    return f"{f}?v={hashlib.md5((SITE / f).read_bytes()).hexdigest()[:8]}"
+CHAMPS_PROJET = (
+    "titre",
+    "discipline",
+    "filtres",
+    "accroche",
+    "enjeu",
+    "parti_pris",
+    "deploiement",
+    "competences",
+    "livrables",
+    "anglais",
+    "theme",
+    "couverture",
+    "visuels",
+    "systeme",
+)
 
 
-def lum(h):
-    v = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-    v = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in v]
-    return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]
+def lire_json(chemin):
+    try:
+        return json.loads(chemin.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as erreur:
+        sys.exit(f"{chemin.name}, ligne {erreur.lineno} : guillemet ou virgule à corriger")
 
 
-def contraste(a, b):
-    x, y = sorted((lum(a), lum(b)), reverse=True)
-    return (x + .05) / (y + .05)
+def charger():
+    site = lire_json(CONTENU / "site.json")
+    projets = {f.stem: lire_json(f) for f in sorted((CONTENU / "projets").glob("*.json"))}
+    return site, projets
 
 
-def sur(h):
-    return "#000000" if contraste(h, "#000000") >= contraste(h, "#ffffff") else "#ffffff"
+def canaux(couleur):
+    return [int(couleur[i : i + 2], 16) for i in (1, 3, 5)]
 
 
-def verifier():
-    err = []
-    for s, c in C.items():
-        t = c["theme"]
-        if contraste(t["fond"], t["encre"]) < 4.5: err.append(f"{s} : contraste {contraste(t['fond'], t['encre']):.1f}")
-        for f in c["filtres"]:
-            if f not in FILTRES: err.append(f"{s} : filtre inconnu {f}")
-        y = c["systeme"]
-        for b in [y["lettrage"], *y["motifs"]]:
-            if not (SITE / "img" / b["img"]).exists(): err.append(f"{s} : image absente {b['img']}")
-        if G[s]["items"][c["couverture"] - 1]["video"]: err.append(f"{s} : couverture en vidéo")
-        if "—" in json.dumps(c, ensure_ascii=False): err.append(f"{s} : tiret cadratin")
-    if err: sys.exit("\n".join(err))
+def luminance(couleur):
+    lineaires = []
+    for canal in canaux(couleur):
+        valeur = canal / 255
+        lineaires.append(valeur / 12.92 if valeur <= 0.03928 else ((valeur + 0.055) / 1.055) ** 2.4)
+    rouge, vert, bleu = lineaires
+    return 0.2126 * rouge + 0.7152 * vert + 0.0722 * bleu
 
 
-def texte(t):  # seul l'italique est admis dans les contenus
-    return re.sub(r"&lt;(/?i)&gt;", r"<\1>", escape(t, quote=False))
+def contraste(couleur_a, couleur_b):
+    clair, sombre = sorted((luminance(couleur_a), luminance(couleur_b)), reverse=True)
+    return (clair + 0.05) / (sombre + 0.05)
 
 
-def image(n, w, h, alt, base, sizes, lazy=True, extra=""):
-    petit = f"{base}img/{n}-700.webp 700w, " if (SITE / "img" / f"{n}-700.webp").exists() and w > 700 else ""
-    return (f'<img src="{base}img/{n}.webp" srcset="{petit}{base}img/{n}.webp {min(w, 1400)}w" sizes="{sizes}" '
-            f'width="{w}" height="{h}" alt="{escape(alt)}"{" loading=lazy" if lazy else " fetchpriority=high"}{extra}>')
+def saturation(couleur):
+    return max(canaux(couleur)) - min(canaux(couleur))
 
 
-def page(titre, desc, corps, base="", style="", classe=""):
-    corps = re.sub(r" ([:?!;»])", "\u00a0\\1", corps).replace("« ", "«\u00a0")  # espaces insécables
-    return f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(titre)}</title>
-<meta name="robots" content="noindex">
-<meta name="description" content="{escape(desc)}">
-<link rel="icon" href="{base}favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{base}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{base}{v("style.css")}">
-</head>
-<body class="{classe}" style="{style}">
-<a class="evite" href="#contenu">Aller au contenu</a>
-<header class="barre"><a class="nom" href="{base}index.html">Inès Delplanque</a>
-<nav aria-label="Principale"><a href="{base}index.html#projets">Projets</a><a class="large" href="{base}index.html#expertises">Expertises</a><a class="large" href="{base}index.html#apropos">À propos</a><a class="contact" href="mailto:{MAIL}">Contact</a></nav></header>
-{corps}
-<script src="{base}{v("site.js")}"></script>
-</body>
-</html>
-"""
+def encre_lisible(fond):
+    return max(("#000000", "#ffffff"), key=lambda encre: contraste(fond, encre))
 
 
-def bande(c):
-    return '<span class="bande" aria-hidden="true">' + "".join(f'<i style="background:{p["hex"]}"></i>' for p in c["systeme"]["palette"]) + "</span>"
+def images_du_projet(projet):
+    systeme = projet["systeme"]
+    fichiers = [visuel["fichier"] for visuel in projet["visuels"]]
+    fichiers += [bloc["image"] for bloc in (systeme["lettrage"], *systeme["motifs"])]
+    if "vignette" in projet:
+        fichiers.append(projet["vignette"]["fichier"])
+    return fichiers
 
 
-def carte(s):
-    c = C[s]
-    v = VIGNETTES.get(s)
-    if not v:
-        it = G[s]["items"][c.get("vignette", c["couverture"]) - 1]; v = dict(img=it["img"], w0=it["w0"], h0=it["h0"])
-    return f"""<li data-f="{' '.join(c['filtres'])}" style="view-transition-name:c-{s}"><a href="projets/{s}.html">
-<span class="cadre">{image(v["img"], v["w0"], v["h0"], "", "", "(max-width:760px) 94vw, 56vw")}</span>{bande(c)}
-<h3>{escape(c["titre"])}</h3><p>{escape(c["discipline"])}</p></a></li>"""
+def erreurs_du_projet(slug, projet, filtres):
+    manquants = [champ for champ in CHAMPS_PROJET if champ not in projet]
+    if manquants:
+        return [f"{slug} : champ manquant « {champ} »" for champ in manquants]
+    erreurs = []
+    theme = projet["theme"]
+    if contraste(theme["fond"], theme["encre"]) < CONTRASTE_MINIMUM:
+        erreurs.append(f"{slug} : texte peu lisible, éloigner les couleurs « fond » et « encre »")
+    for filtre in projet["filtres"]:
+        if filtre not in filtres:
+            erreurs.append(f"{slug} : filtre inconnu « {filtre} »")
+    for fichier in images_du_projet(projet):
+        if not (PUBLIC / "img" / fichier).exists():
+            erreurs.append(f"{slug} : image absente de public/img « {fichier} »")
+    if projet["couverture"] not in {visuel["fichier"] for visuel in projet["visuels"]}:
+        erreurs.append(f"{slug} : la couverture doit faire partie des visuels")
+    if projet["couverture"].endswith(".mp4"):
+        erreurs.append(f"{slug} : la couverture doit être une image")
+    return erreurs
 
 
-def accueil():
-    n = {f: sum(f in C[s]["filtres"] for s in ORDRE) for f in FILTRES}
-    boutons = '<button type="button" data-f="" aria-pressed="true">Tout</button>' + "".join(
-        f'<button type="button" data-f="{k}" aria-pressed="false">{escape(v)}</button>' for k, v in FILTRES.items() if n[k])
-    exp = "".join(f"""<li><h3>{t}</h3><p>{d}</p><p class="preuves">{"".join(f'<a href="projets/{s}.html">{escape(C[s]["titre"])}</a>' for s in ps)}</p></li>""" for t, d, ps in EXPERTISES)
-    return page("Inès Delplanque, directrice artistique et designer graphique freelance",
-        "Directrice artistique et designer graphique freelance entre Lille et Nice. Branding, design systems, campagnes, packaging, événementiel, webdesign et scénographie.", f"""
-<main id="contenu">
-<section class="ouverture">
-<h1>Inès <span>Delplanque</span></h1>
-<div class="chapo"><p>Directrice artistique et designer graphique freelance. Je crée des univers de marque qui se voient de loin et se retiennent longtemps.</p>
-<p class="actions"><a class="bouton plein" href="#projets">Voir les projets</a><a class="bouton" href="mailto:{MAIL}">Me confier un projet</a></p></div>
-<div class="scene"><svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="#a04fff"><circle cx="216" cy="290" r="165"/><ellipse cx="576" cy="313" rx="275" ry="143" transform="rotate(-22 576 313)"/><ellipse cx="921" cy="258" rx="253" ry="88" transform="rotate(65 921 258)"/><ellipse cx="1195" cy="280" rx="115" ry="242"/></svg></div>
-</section>
-<section class="projets" id="projets">
-<div class="tete"><h2>Projets</h2><div class="filtres" role="group" aria-label="Filtrer par expertise">{boutons}</div></div>
-<p class="sr" role="status" id="compte"></p>
-<ul class="mosaique">{"".join(carte(s) for s in ORDRE)}</ul>
-</section>
-<section class="expertises" id="expertises">
-<h2>Ce que je fais pour vous</h2>
-<ul>{exp}</ul>
-</section>
-</main>
-<footer class="apropos" id="apropos">
-<h2>Entre les lignes</h2>
-<div class="bio"><p>Créer des images qui racontent, des compositions qui touchent, des univers que l’on n’oublie pas.</p>
-<p>Mon travail puise souvent dans le passé : objets oubliés, souvenirs de famille, images vintage. J’en fais une nostalgie joyeuse, au service de projets bien d’aujourd’hui. Curieuse et engagée, j’avance avec réflexion, intuition et sensibilité.</p></div>
-<div class="coord"><a class="mail" href="mailto:{MAIL}">{MAIL}</a>
-<p><a href="tel:{TEL}">{TEL_AFFICHE}</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a href="{INSTA}" target="_blank" rel="noopener">Instagram</a><span>Lille et Nice</span></p></div>
-</footer>
-<script src="{v("ouverture.js")}"></script>""", classe="accueil")
+def verifier(site, projets):
+    erreurs = []
+    cites = [slug for expertise in site["expertises"] for slug in expertise["projets"]]
+    for slug in dict.fromkeys(site["ordre_des_projets"] + cites):
+        if slug not in projets:
+            erreurs.append(f"site.json : projet inconnu « {slug} »")
+    for slug, projet in projets.items():
+        erreurs += erreurs_du_projet(slug, projet, site["filtres"])
+    if erreurs:
+        sys.exit("\n".join(erreurs))
 
 
-def rangees(items, cible=2.3):
-    """Répartit les visuels en rangées pleines (1 à 3 par rangée) au plus près de la même hauteur."""
-    a = [i["w0"] / i["h0"] for i in items]; n = len(a); best = [(0, None)] + [(1e9, None)] * n
-    for j in range(1, n + 1):
-        for k in range(max(0, j - 4), j):
-            r = sum(a[k:j]); cout = best[k][0] + math.log(r / cible) ** 2 + (.15 if j - k == 4 else 0)
-            if cout < best[j][0]: best[j] = (cout, k)
-    out = []; j = n
-    while j: k = best[j][1]; out.append(items[k:j]); j = k
-    return out[::-1]
+def texte(contenu):
+    return re.sub(r"&lt;(/?i)&gt;", r"<\1>", escape(contenu, quote=False))
 
 
-def galerie(s, c):
-    vus = set(); items = []
-    for i in G[s]["items"]:
-        if i["img"] in vus or i["img"] in DETOURES: continue
-        vus.add(i["img"]); items.append(i)
-    n = 0; out = []
-    for r in rangees(items):
-        tot = sum(i["w0"] / i["h0"] for i in r); f = []
-        for i in r:
-            n += 1; ar = i["w0"] / i["h0"]; alt = f"{c['titre']}, visuel {n}"
-            if i["video"]:
-                m = f'<video src="../img/{i["img"]}.mp4" poster="../img/{i["img"]}.webp" width="{i["w0"]}" height="{i["h0"]}" muted loop playsinline preload="none" aria-label="{escape(alt)}, vidéo"></video>'
-            else:
-                m = image(i["img"], i["w0"], i["h0"], alt, "../", f"(max-width:760px) 94vw, {round(ar / tot * 96)}vw")
-            f.append(f'<figure style="flex:{ar:.4f} 1 0">{m}</figure>')
-        # une rangée trop haute (un seul visuel en hauteur) est bornée et centrée
-        larg = f' style="max-width:{min(100, tot / 1.25 * 100):.0f}%"' if tot < 1.25 else ""
-        out.append(f'<div class="rang"{larg}>{"".join(f)}</div>')
-    det = {i["img"]: i for i in G[s]["items"] if i["img"] in DETOURES}
-    if det: out.append('<div class="stickers">' + "".join(f'<figure>{image(k, i["w0"], i["h0"], f"{c['titre']}, sticker", "../", "40vw")}</figure>' for k, i in det.items()) + "</div>")
-    return '<section class="galerie" aria-label="Visuels du projet">' + "\n".join(out) + "</section>"
+def minuscule_initiale(contenu):
+    return contenu[0].lower() + contenu[1:]
 
 
-DETOURES = {"octobre-rose-04", "octobre-rose-07", "moon-marseille-04", "moon-marseille-05"}
+def espaces_insecables(html):
+    return re.sub(r" ([:?!;»])", " \\1", html).replace("« ", "« ")
 
 
-def duos(c):
-    """Associations de la palette qui restent lisibles (contraste 4,5 ou plus), fonds variés d'abord."""
-    p = c["systeme"]["palette"]
-    sat = lambda h: max(int(h[i:i + 2], 16) for i in (1, 3, 5)) - min(int(h[i:i + 2], 16) for i in (1, 3, 5))
-    paires = [(sat(f["hex"]) + sat(t["hex"]), f, t) for f in p for t in p if f is not t and contraste(f["hex"], t["hex"]) >= 4.5]
-    paires.sort(key=lambda x: -x[0]); out = []; fonds = set()
-    for _, f, t in paires:
-        if f["hex"] not in fonds: fonds.add(f["hex"]); out.append((f, t))
-    for _, f, t in paires:
-        if len(out) < 4 and (f, t) not in out: out.append((f, t))
-    return out[:4]
+def modele(fichier, /, **valeurs):
+    return Template((MODELES / fichier).read_text(encoding="utf-8")).substitute(valeurs)
 
 
-def systeme(s, c):
-    y = c["systeme"]
-    pal = "".join(f'<li><button type="button" data-hex="{p["hex"]}" style="background:{p["hex"]};color:{sur(p["hex"])}"><b>{escape(p["nom"])}</b><span>{escape(p["role"])}</span><code>{p["hex"].upper()}</code></button></li>' for p in y["palette"])
-    bloc = lambda b: f'<figure><img src="../img/{b["img"]}" width="1000" height="750" alt=""><figcaption><b>{escape(b["titre"])}</b> {texte(b["note"])}</figcaption></figure>'
-    ds = duos(c)
-    duo = "".join(f'<li style="background:{f["hex"]};color:{t["hex"]}"><b aria-hidden="true">Aa</b><span>{escape(t["nom"])} sur {escape(f["nom"][0].lower() + f["nom"][1:])}</span><span>Contraste {str(round(contraste(f["hex"], t["hex"]), 1)).replace(".", ",")}</span></li>' for f, t in ds)
-    vus = []; couv = G[s]["items"][c["couverture"] - 1]["img"]
-    for i in G[s]["items"]:
-        if i["img"] not in vus and i["img"] not in DETOURES and i["img"] != couv: vus.append(i["img"])
-    petit = lambda n: f"{n}-700" if (SITE / "img" / f"{n}-700.webp").exists() else n
-    sup = "".join(f'<li><img src="../img/{petit(n)}.webp" alt=""></li>' for n in vus[:6])
-    return f"""<section class="systeme" aria-labelledby="ds">
-<div class="ds-tete"><h2 id="ds">Le design system</h2><p>{texte(y["principe"])}</p></div>
-<div class="ds-duo"><div class="ds-let"><h3>Typographie</h3>{bloc(y["lettrage"])}</div>
-<div class="ds-mot"><h3>Formes et motifs</h3><div class="m{len(y["motifs"])}">{"".join(bloc(m) for m in y["motifs"])}</div></div></div>
-<h3>Couleurs</h3><ul class="palette">{pal}</ul>
-{f'<h3>Duos qui fonctionnent</h3><ul class="duos">{duo}</ul>' if ds else ""}
-{f'<h3>Le système sur ses supports</h3><ul class="supports">{sup}</ul>' if len(vus) > 3 else ""}
-<h3>Règles d’usage</h3><ul class="regles">{"".join(f"<li>{texte(r)}</li>" for r in y["regles"])}</ul>
-</section>"""
+def avec_empreinte(chemin):
+    empreinte = hashlib.sha256((PUBLIC / chemin).read_bytes()).hexdigest()[:8]
+    return f"{chemin}?v={empreinte}"
 
 
-def projet(s):
-    c = C[s]; t = c["theme"]; it = G[s]["items"][c["couverture"] - 1]
-    liste = lambda l: "<ul>" + "".join(f"<li>{escape(x)}</li>" for x in l) + "</ul>"
-    if s in ORDRE:
-        nx = ORDRE[(ORDRE.index(s) + 1) % len(ORDRE)]; d = C[nx]
-        suite = f'<a class="suite" href="{nx}.html" style="--fond:{d["theme"]["fond"]};--encre:{d["theme"]["encre"]}"><span>Projet suivant</span><b>{escape(d["titre"])}</b><span>{escape(d["discipline"])}</span></a>'
-    else:
-        suite = '<a class="suite" href="../index.html#projets" style="--fond:#a04fff;--encre:#000"><span>Portfolio</span><b>Tous les projets</b></a>'
-    return page(f"{c['titre']}, {c['discipline'][0].lower() + c['discipline'][1:]} | Inès Delplanque", c["accroche"], f"""
-<main id="contenu">
-<section class="couv" >
-<div><p class="disc">{escape(c["discipline"])}</p><h1>{escape(c["titre"])}</h1><p class="accroche">{texte(c["accroche"])}</p></div>
-<div class="visuel" style="view-transition-name:c-{s}">{image(it["img"], it["w0"], it["h0"], f"{c['titre']}, visuel principal", "../", "(max-width:760px) 100vw, 50vw", False)}</div>
-</section>
-<section class="recit">
-<div class="temps"><div><h2>L’enjeu</h2><p>{texte(c["enjeu"])}</p></div><div><h2>Le parti pris</h2><p>{texte(c["parti_pris"])}</p></div><div><h2>Le déploiement</h2><p>{texte(c["deploiement"])}</p></div></div>
-<div class="fiche"><div><h2>Compétences</h2>{liste(c["competences"])}</div><div><h2>Livrables</h2>{liste(c["livrables"])}</div></div>
-<details lang="en"><summary>Read in English</summary><p>{texte(c["en"])}</p></details>
-</section>
-{systeme(s, c)}
-{galerie(s, c)}
-</main>
-{suite}""", "../", f'--fond:{t["fond"]};--encre:{t["encre"]};--accent:{t["accent"]}', "projet")
+def liste(elements):
+    return "".join(f"<li>{escape(element)}</li>" for element in elements)
+
+
+def petite_version(fichier):
+    nom = Path(fichier)
+    petite = f"{nom.stem}-{LARGEUR_PETITE_IMAGE}{nom.suffix}"
+    return petite if (PUBLIC / "img" / petite).exists() else None
+
+
+def image(visuel, description, base, tailles, prioritaire=False):
+    fichier, largeur, hauteur = visuel["fichier"], visuel["largeur"], visuel["hauteur"]
+    sources = []
+    petite = petite_version(fichier)
+    if petite and largeur > LARGEUR_PETITE_IMAGE:
+        sources.append(f"{base}img/{petite} {LARGEUR_PETITE_IMAGE}w")
+    sources.append(f"{base}img/{fichier} {min(largeur, LARGEUR_MAX_IMAGE)}w")
+    chargement = 'fetchpriority="high"' if prioritaire else 'loading="lazy"'
+    return (
+        f'<img src="{base}img/{fichier}" srcset="{", ".join(sources)}" sizes="{tailles}" '
+        f'width="{largeur}" height="{hauteur}" alt="{escape(description)}" {chargement}>'
+    )
+
+
+def video(visuel, description):
+    affiche = Path(visuel["fichier"]).with_suffix(".webp")
+    return (
+        f'<video src="../img/{visuel["fichier"]}" poster="../img/{affiche}" '
+        f'width="{visuel["largeur"]}" height="{visuel["hauteur"]}" muted loop playsinline '
+        f'preload="none" aria-label="{escape(description)}, vidéo"></video>'
+    )
+
+
+def visuel_de_couverture(projet):
+    return next(v for v in projet["visuels"] if v["fichier"] == projet["couverture"])
+
+
+def carte(slug, projet):
+    vignette = projet.get("vignette") or visuel_de_couverture(projet)
+    bande = "".join(
+        f'<i style="background:{couleur["hex"]}"></i>' for couleur in projet["systeme"]["palette"]
+    )
+    return (
+        f'<li data-f="{" ".join(projet["filtres"])}" style="view-transition-name:c-{slug}">'
+        f'<a href="projets/{slug}.html">'
+        f'<span class="cadre">{image(vignette, "", "", "(max-width:760px) 94vw, 56vw")}</span>'
+        f'<span class="bande" aria-hidden="true">{bande}</span>'
+        f"<h3>{escape(projet['titre'])}</h3><p>{escape(projet['discipline'])}</p></a></li>"
+    )
+
+
+def boutons_de_filtre(site, projets):
+    utilises = {f for slug in site["ordre_des_projets"] for f in projets[slug]["filtres"]}
+    boutons = ['<button type="button" data-f="" aria-pressed="true">Tout</button>']
+    for cle, nom in site["filtres"].items():
+        if cle in utilises:
+            boutons.append(
+                f'<button type="button" data-f="{cle}" aria-pressed="false">{escape(nom)}</button>'
+            )
+    return "".join(boutons)
+
+
+def expertise_en_html(expertise, projets):
+    preuves = "".join(
+        f'<a href="projets/{slug}.html">{escape(projets[slug]["titre"])}</a>'
+        for slug in expertise["projets"]
+    )
+    return (
+        f"<li><h3>{texte(expertise['titre'])}</h3><p>{texte(expertise['texte'])}</p>"
+        f'<p class="preuves">{preuves}</p></li>'
+    )
+
+
+def rangees(visuels):
+    proportions = [visuel["largeur"] / visuel["hauteur"] for visuel in visuels]
+    total = len(visuels)
+    meilleurs = [(0, 0)] + [(math.inf, 0)] * total
+    for fin in range(1, total + 1):
+        for debut in range(max(0, fin - VISUELS_MAX_PAR_RANGEE), fin):
+            ecart = math.log(sum(proportions[debut:fin]) / PROPORTION_RANGEE) ** 2
+            penalite = 0.15 if fin - debut == VISUELS_MAX_PAR_RANGEE else 0
+            cout = meilleurs[debut][0] + ecart + penalite
+            if cout < meilleurs[fin][0]:
+                meilleurs[fin] = (cout, debut)
+    resultat = []
+    fin = total
+    while fin:
+        debut = meilleurs[fin][1]
+        resultat.append(visuels[debut:fin])
+        fin = debut
+    return resultat[::-1]
+
+
+def rangee_en_html(rangee, titre, premier_numero):
+    largeur_totale = sum(visuel["largeur"] / visuel["hauteur"] for visuel in rangee)
+    figures = []
+    for numero, visuel in enumerate(rangee, premier_numero):
+        proportion = visuel["largeur"] / visuel["hauteur"]
+        description = f"{titre}, visuel {numero}"
+        if visuel["fichier"].endswith(".mp4"):
+            media = video(visuel, description)
+        else:
+            part = round(proportion / largeur_totale * 96)
+            media = image(visuel, description, "../", f"(max-width:760px) 94vw, {part}vw")
+        figures.append(f'<figure style="flex:{proportion:.4f} 1 0">{media}</figure>')
+    style = ""
+    if largeur_totale < 1.25:
+        style = f' style="max-width:{min(100, largeur_totale / 1.25 * 100):.0f}%"'
+    return f'<div class="rang"{style}>{"".join(figures)}</div>'
+
+
+def galerie(projet):
+    titre = projet["titre"]
+    photos = [visuel for visuel in projet["visuels"] if not visuel.get("detoure")]
+    stickers = [visuel for visuel in projet["visuels"] if visuel.get("detoure")]
+    blocs = []
+    numero = 1
+    for rangee in rangees(photos):
+        blocs.append(rangee_en_html(rangee, titre, numero))
+        numero += len(rangee)
+    if stickers:
+        figures = "".join(
+            f"<figure>{image(sticker, f'{titre}, sticker', '../', '40vw')}</figure>"
+            for sticker in stickers
+        )
+        blocs.append(f'<div class="stickers">{figures}</div>')
+    return "\n".join(blocs)
+
+
+def couleur_de_palette(couleur):
+    code = couleur["hex"]
+    return (
+        f'<li><button type="button" data-hex="{code}" '
+        f'style="background:{code};color:{encre_lisible(code)}">'
+        f"<b>{escape(couleur['nom'])}</b><span>{escape(couleur['role'])}</span>"
+        f"<code>{code.upper()}</code></button></li>"
+    )
+
+
+def duos(palette):
+    paires = [
+        (fond, encre)
+        for fond in palette
+        for encre in palette
+        if fond is not encre and contraste(fond["hex"], encre["hex"]) >= CONTRASTE_MINIMUM
+    ]
+    paires.sort(key=lambda paire: -sum(saturation(couleur["hex"]) for couleur in paire))
+    retenues = []
+    fonds = set()
+    for fond, encre in paires:
+        if fond["hex"] not in fonds:
+            fonds.add(fond["hex"])
+            retenues.append((fond, encre))
+    retenues += [paire for paire in paires if paire not in retenues]
+    return retenues[:DUOS_MAX]
+
+
+def duos_en_html(palette):
+    elements = []
+    for fond, encre in duos(palette):
+        rapport = str(round(contraste(fond["hex"], encre["hex"]), 1)).replace(".", ",")
+        elements.append(
+            f'<li style="background:{fond["hex"]};color:{encre["hex"]}">'
+            f'<b aria-hidden="true">Aa</b>'
+            f"<span>{escape(encre['nom'])} sur {escape(minuscule_initiale(fond['nom']))}</span>"
+            f"<span>Contraste {rapport}</span></li>"
+        )
+    if not elements:
+        return ""
+    return f'<h3>Duos qui fonctionnent</h3><ul class="duos">{"".join(elements)}</ul>'
+
+
+def supports_en_html(projet):
+    fichiers = []
+    for visuel in projet["visuels"]:
+        if visuel.get("detoure") or visuel["fichier"] == projet["couverture"]:
+            continue
+        fichiers.append(visuel["fichier"].replace(".mp4", ".webp"))
+    if len(fichiers) < SUPPORTS_MIN:
+        return ""
+    elements = "".join(
+        f'<li><img src="../img/{petite_version(fichier) or fichier}" alt=""></li>'
+        for fichier in fichiers[:SUPPORTS_MAX]
+    )
+    return f'<h3>Le système sur ses supports</h3><ul class="supports">{elements}</ul>'
+
+
+def detail_du_systeme(bloc):
+    return (
+        f'<figure><img src="../img/{bloc["image"]}" width="1000" height="750" alt="">'
+        f"<figcaption><b>{escape(bloc['titre'])}</b> {texte(bloc['note'])}</figcaption></figure>"
+    )
+
+
+def projet_suivant(slug, site, projets):
+    ordre = site["ordre_des_projets"]
+    if slug not in ordre:
+        return {
+            "suite_lien": "../index.html#projets",
+            "suite_fond": "#a04fff",
+            "suite_encre": "#000000",
+            "suite_mention": "Portfolio",
+            "suite_titre": "Tous les projets",
+            "suite_discipline": "",
+        }
+    suivant = ordre[(ordre.index(slug) + 1) % len(ordre)]
+    projet = projets[suivant]
+    return {
+        "suite_lien": f"{suivant}.html",
+        "suite_fond": projet["theme"]["fond"],
+        "suite_encre": projet["theme"]["encre"],
+        "suite_mention": "Projet suivant",
+        "suite_titre": escape(projet["titre"]),
+        "suite_discipline": escape(projet["discipline"]),
+    }
+
+
+def page(site, titre, description, contenu, scripts, base="", style="", classe=""):
+    robots = "" if site["visible_sur_google"] else '<meta name="robots" content="noindex" />'
+    balises = "\n".join(
+        f'<script src="{base}{avec_empreinte(f"js/{script}")}"></script>' for script in scripts
+    )
+    return modele(
+        "base.html",
+        titre=escape(titre),
+        description=escape(description),
+        robots=robots,
+        base=base,
+        css=avec_empreinte("css/style.css"),
+        classe=classe,
+        style=style,
+        nom=escape(site["nom"]),
+        mail=site["contact"]["mail"],
+        contenu=espaces_insecables(contenu),
+        scripts=balises,
+    )
+
+
+def page_accueil(site, projets):
+    prenom, nom_famille = site["nom"].split(" ", 1)
+    contact = site["contact"]
+    a_propos = site["a_propos"]
+    contenu = modele(
+        "accueil.html",
+        prenom=escape(prenom),
+        nom_famille=escape(nom_famille),
+        presentation=texte(site["accueil"]["presentation"]),
+        titre_expertises=texte(site["accueil"]["titre_expertises"]),
+        filtres=boutons_de_filtre(site, projets),
+        cartes="".join(carte(slug, projets[slug]) for slug in site["ordre_des_projets"]),
+        expertises="".join(expertise_en_html(e, projets) for e in site["expertises"]),
+        titre_a_propos=texte(a_propos["titre"]),
+        accroche_a_propos=texte(a_propos["accroche"]),
+        texte_a_propos=texte(a_propos["texte"]),
+        telephone_lien=re.sub(r"^0", "+33", contact["telephone"].replace(" ", "")),
+        **contact,
+    )
+    return page(
+        site,
+        site["titre_google"],
+        site["description_google"],
+        contenu,
+        ["filtres.js", "ouverture.js"],
+        classe="accueil",
+    )
+
+
+def page_projet(slug, site, projets):
+    projet = projets[slug]
+    systeme = projet["systeme"]
+    theme = projet["theme"]
+    titre = projet["titre"]
+    contenu = modele(
+        "projet.html",
+        slug=slug,
+        titre=escape(titre),
+        discipline=escape(projet["discipline"]),
+        couverture=image(
+            visuel_de_couverture(projet),
+            f"{titre}, visuel principal",
+            "../",
+            "(max-width:760px) 100vw, 50vw",
+            prioritaire=True,
+        ),
+        competences=liste(projet["competences"]),
+        livrables=liste(projet["livrables"]),
+        principe=texte(systeme["principe"]),
+        lettrage=detail_du_systeme(systeme["lettrage"]),
+        nombre_motifs=len(systeme["motifs"]),
+        motifs="".join(detail_du_systeme(motif) for motif in systeme["motifs"]),
+        palette="".join(couleur_de_palette(couleur) for couleur in systeme["palette"]),
+        duos=duos_en_html(systeme["palette"]),
+        supports=supports_en_html(projet),
+        regles="".join(f"<li>{texte(regle)}</li>" for regle in systeme["regles"]),
+        galerie=galerie(projet),
+        **{
+            champ: texte(projet[champ])
+            for champ in ("accroche", "enjeu", "parti_pris", "deploiement", "anglais")
+        },
+        **projet_suivant(slug, site, projets),
+    )
+    return page(
+        site,
+        f"{titre}, {minuscule_initiale(projet['discipline'])} | {site['nom']}",
+        projet["accroche"],
+        contenu,
+        ["palette.js", "videos.js", "carrousel.js"],
+        base="../",
+        style=f"--fond:{theme['fond']};--encre:{theme['encre']};--accent:{theme['accent']}",
+        classe="projet",
+    )
+
+
+def construire():
+    site, projets = charger()
+    verifier(site, projets)
+    shutil.rmtree(SORTIE, ignore_errors=True)
+    shutil.copytree(PUBLIC, SORTIE, ignore=shutil.ignore_patterns(".DS_Store"))
+    (SORTIE / "projets").mkdir()
+    (SORTIE / "index.html").write_text(page_accueil(site, projets), encoding="utf-8")
+    for slug in projets:
+        html = page_projet(slug, site, projets)
+        (SORTIE / "projets" / f"{slug}.html").write_text(html, encoding="utf-8")
+    print(f"Site construit dans dist : accueil et {len(projets)} pages projet")
 
 
 if __name__ == "__main__":
-    verifier()
-    for f in (SITE / "projets").glob("*.html"): f.unlink()
-    (SITE / "index.html").write_text(accueil(), encoding="utf-8")
-    for s in C: (SITE / "projets" / f"{s}.html").write_text(projet(s), encoding="utf-8")
-    print(f"accueil + {len(C)} pages projet")
+    construire()

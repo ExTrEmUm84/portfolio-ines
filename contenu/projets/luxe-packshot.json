@@ -1,0 +1,125 @@
+{
+  "titre": "Luxe Packshot",
+  "discipline": "Direction photo & packshot luxe",
+  "filtres": ["campagne", "editorial"],
+  "accroche": "Deux objets, deux lumières : le désir tient dans un contour, un reflet, une ombre.",
+  "enjeu": "Mettre en valeur deux icônes du luxe : le parfum Libre d’Yves Saint Laurent et une paire de lunettes Chanel. Le but de cet exercice de campagne : des images capables de tenir leur place dans une campagne de luxe.",
+  "parti_pris": "La lumière raconte l’objet. Le flacon passe du contre-jour, porté par deux mains en silhouette, à une nuit dorée où le verre s’embrase. Les lunettes jouent le noir sur noir, entre métal, cuir et fourrure.",
+  "deploiement": "Les photos deviennent des affiches, avec un titre large et très peu de texte. Elles se prolongent en magazine, de la couverture à la double page.",
+  "competences": [
+    "Direction artistique photo",
+    "Packshot produit",
+    "Éclairage studio",
+    "Retouche photo",
+    "Mise en scène produit",
+    "Mise en page éditoriale"
+  ],
+  "livrables": [
+    "Affiches parfum",
+    "Affiche lunettes",
+    "Packshot lifestyle",
+    "Couvertures de magazine",
+    "Double page intérieure"
+  ],
+  "anglais": "Two luxury icons, two ways of lighting desire: the Libre fragrance by Yves Saint Laurent and a pair of Chanel sunglasses. In this campaign exercise, light tells the story. The bottle moves from backlit silhouettes to a golden night where the glass catches fire. The sunglasses go black on black, between metal, leather and fur. The photographs then become posters with wide titles and very few words, and carry on into a magazine, from cover to double page.",
+  "theme": {
+    "fond": "#050404",
+    "encre": "#f8f6f7",
+    "accent": "#f7c192"
+  },
+  "vignette": {
+    "fichier": "vignette-luxe-packshot.webp",
+    "largeur": 4961,
+    "hauteur": 3508
+  },
+  "couverture": "luxe-packshot-02.webp",
+  "visuels": [
+    {
+      "fichier": "luxe-packshot-01.webp",
+      "largeur": 2806,
+      "hauteur": 3969
+    },
+    {
+      "fichier": "luxe-packshot-02.webp",
+      "largeur": 2806,
+      "hauteur": 3969
+    },
+    {
+      "fichier": "luxe-packshot-03.webp",
+      "largeur": 3508,
+      "hauteur": 4961
+    },
+    {
+      "fichier": "luxe-packshot-04.webp",
+      "largeur": 3508,
+      "hauteur": 4961
+    },
+    {
+      "fichier": "luxe-packshot-05.webp",
+      "largeur": 1440,
+      "hauteur": 900
+    },
+    {
+      "fichier": "luxe-packshot-06.webp",
+      "largeur": 1440,
+      "hauteur": 900
+    }
+  ],
+  "systeme": {
+    "principe": "Un seul objet, une seule source de lumière, presque pas de mots.",
+    "palette": [
+      {
+        "nom": "Noir studio",
+        "hex": "#050404",
+        "role": "Fond et matière"
+      },
+      {
+        "nom": "Blanc contre-jour",
+        "hex": "#f8f6f7",
+        "role": "Fond et titres"
+      },
+      {
+        "nom": "Or peau",
+        "hex": "#f7c192",
+        "role": "Lumière chaude"
+      },
+      {
+        "nom": "Ambre",
+        "hex": "#c48521",
+        "role": "Reflets du verre"
+      },
+      {
+        "nom": "Rouge profond",
+        "hex": "#6e0a1d",
+        "role": "Titre de couverture"
+      }
+    ],
+    "lettrage": {
+      "titre": "Capitales larges",
+      "note": "Une linéale grasse, posée en bloc, avec une ligne fine juste dessous. Le contraste de taille fait tout.",
+      "image": "ds-luxe-packshot-1.webp"
+    },
+    "motifs": [
+      {
+        "titre": "Silhouette",
+        "note": "Les mains deviennent une découpe noire. Seul le flacon garde sa couleur.",
+        "image": "ds-luxe-packshot-2.webp"
+      },
+      {
+        "titre": "Verre et or",
+        "note": "Une lumière rasante allume le métal et fait briller le grain au sol.",
+        "image": "ds-luxe-packshot-3.webp"
+      },
+      {
+        "titre": "Noir sur noir",
+        "note": "Cuir, fourrure et verre fumé se distinguent par leurs seuls reflets.",
+        "image": "ds-luxe-packshot-4.webp"
+      }
+    ],
+    "regles": [
+      "Un seul produit net par image.",
+      "Le titre reste noir ou blanc sur les affiches.",
+      "Le texte se pose en haut ou en bas, jamais sur le produit."
+    ]
+  }
+}

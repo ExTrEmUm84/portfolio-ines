@@ -1,0 +1,147 @@
+{
+  "titre": "Filigrane",
+  "discipline": "Identité d’exposition et design éditorial",
+  "filtres": ["espace", "editorial", "branding"],
+  "accroche": "Une boîte de photos de famille devient une expérience immersive.",
+  "enjeu": "Tout part d’une boîte remplie de photos et d’objets du quotidien. <i>Filigrane</i> questionne ce qui se transmet dans une famille, et ce qui s’efface.",
+  "parti_pris": "Le souvenir n’est pas traité en sépia. Des archives en noir et blanc rencontrent un vert fluo électrique, des trames et des lettres qui se pixellisent. Le passé se lit au présent.",
+  "deploiement": "L’identité relie la scénographie, les cassettes exposées au mur, les livrets à spirale et les affiches. Chaque objet fait entrer dans un fragment de mémoire.",
+  "competences": [
+    "Direction artistique",
+    "Scénographie d’exposition",
+    "Identité visuelle",
+    "Design éditorial",
+    "Design d’objet imprimé",
+    "Affiche",
+    "Storytelling visuel"
+  ],
+  "livrables": [
+    "Scénographie murale",
+    "Cassettes et jaquettes",
+    "Livrets à spirale",
+    "Dépliants",
+    "Affiches",
+    "Cartes"
+  ],
+  "anglais": "It all starts with a box of family photographs and everyday objects. Filigrane asks what gets passed on within a family, and what fades. Memory is not treated in sepia here: black and white archives meet an electric fluorescent green, halftone patterns and letters that break into pixels. The identity connects the exhibition space, the cassettes on the wall, the spiral-bound booklets and the posters. Each object opens onto a fragment of memory, and the past reads in the present tense.",
+  "theme": {
+    "fond": "#bcf802",
+    "encre": "#1d1e1e",
+    "accent": "#1d1e1e"
+  },
+  "vignette": {
+    "fichier": "vignette-filigrane.webp",
+    "largeur": 1200,
+    "hauteur": 1200
+  },
+  "couverture": "filigrane-02.webp",
+  "visuels": [
+    {
+      "fichier": "filigrane-01.webp",
+      "largeur": 3024,
+      "hauteur": 4032
+    },
+    {
+      "fichier": "filigrane-02.webp",
+      "largeur": 1024,
+      "hauteur": 1536
+    },
+    {
+      "fichier": "filigrane-03.webp",
+      "largeur": 3024,
+      "hauteur": 4032
+    },
+    {
+      "fichier": "filigrane-04.webp",
+      "largeur": 1122,
+      "hauteur": 1402
+    },
+    {
+      "fichier": "filigrane-05.webp",
+      "largeur": 1920,
+      "hauteur": 3413
+    },
+    {
+      "fichier": "filigrane-06.webp",
+      "largeur": 3024,
+      "hauteur": 4032
+    },
+    {
+      "fichier": "filigrane-07.webp",
+      "largeur": 3024,
+      "hauteur": 4032
+    },
+    {
+      "fichier": "filigrane-08.webp",
+      "largeur": 941,
+      "hauteur": 1454
+    },
+    {
+      "fichier": "filigrane-09.webp",
+      "largeur": 1086,
+      "hauteur": 1448
+    },
+    {
+      "fichier": "filigrane-10.webp",
+      "largeur": 1086,
+      "hauteur": 1448
+    }
+  ],
+  "systeme": {
+    "principe": "Le noir et blanc porte l’archive, le vert fluo porte la mémoire vivante.",
+    "palette": [
+      {
+        "nom": "Vert mémoire",
+        "hex": "#bcf802",
+        "role": "Signal et titres"
+      },
+      {
+        "nom": "Noir archive",
+        "hex": "#1d1e1e",
+        "role": "Fonds et textes"
+      },
+      {
+        "nom": "Gris bande",
+        "hex": "#6c6d6d",
+        "role": "Matière imprimée"
+      },
+      {
+        "nom": "Gris papier",
+        "hex": "#d1d2d1",
+        "role": "Respiration"
+      },
+      {
+        "nom": "Bleu lavande",
+        "hex": "#7169e4",
+        "role": "Seconde voix"
+      }
+    ],
+    "lettrage": {
+      "titre": "Une lettre qui se souvient",
+      "note": "Une linéale arrondie dont les bords se dissolvent en pixels. La lettre est là, déjà un peu effacée.",
+      "image": "ds-filigrane-1.webp"
+    },
+    "motifs": [
+      {
+        "titre": "La trame",
+        "note": "Bandes et cercles se croisent et déforment la surface, comme un souvenir qui bouge.",
+        "image": "ds-filigrane-2.webp"
+      },
+      {
+        "titre": "La cassette",
+        "note": "Objet de mémoire et support graphique : la jaquette accueille un récit.",
+        "image": "ds-filigrane-3.webp"
+      },
+      {
+        "titre": "Deux voix",
+        "note": "Capitales neutres pour le fait, script à boucles pour l’émotion.",
+        "image": "ds-filigrane-4.webp"
+      }
+    ],
+    "regles": [
+      "Le vert s’emploie en aplat franc, jamais en nuance.",
+      "Les photographies restent en noir et blanc.",
+      "Le script se limite à quelques mots par composition."
+    ]
+  }
+}

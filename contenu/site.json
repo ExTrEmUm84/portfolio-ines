@@ -1,0 +1,90 @@
+{
+  "nom": "Inès Delplanque",
+  "visible_sur_google": false,
+  "titre_google": "Inès Delplanque, directrice artistique et designer graphique freelance",
+  "description_google": "Directrice artistique et designer graphique freelance entre Lille et Nice. Branding, design systems, campagnes, packaging, événementiel, webdesign et scénographie.",
+  "contact": {
+    "mail": "inesdelplanque@outlook.com",
+    "telephone": "06 45 53 15 60",
+    "linkedin": "https://www.linkedin.com/in/ines-delplanque-87419524b/",
+    "instagram": "https://www.instagram.com/graph.ines/",
+    "villes": "Lille et Nice"
+  },
+  "accueil": {
+    "presentation": "Directrice artistique et designer graphique freelance. Je crée des univers de marque qui se voient de loin et se retiennent longtemps.",
+    "titre_expertises": "Ce que je fais pour vous"
+  },
+  "a_propos": {
+    "titre": "Entre les lignes",
+    "accroche": "Créer des images qui racontent, des compositions qui touchent, des univers que l’on n’oublie pas.",
+    "texte": "Mon travail puise souvent dans le passé : objets oubliés, souvenirs de famille, images vintage. J’en fais une nostalgie joyeuse, au service de projets bien d’aujourd’hui. Curieuse et engagée, j’avance avec réflexion, intuition et sensibilité."
+  },
+  "ordre_des_projets": [
+    "delta-festival-branding",
+    "la-ruche",
+    "octobre-rose",
+    "delta-festival-signaletique",
+    "contre-pied",
+    "filigrane",
+    "enako",
+    "moon-marseille",
+    "la-boite-collector",
+    "omnidia",
+    "blocos",
+    "luxe-packshot",
+    "sprite-en-fete",
+    "multi-languages",
+    "ici-la-bas"
+  ],
+  "filtres": {
+    "branding": "Branding",
+    "campagne": "Campagne",
+    "evenement": "Événementiel",
+    "packaging": "Packaging & merch",
+    "digital": "Digital",
+    "espace": "Scénographie",
+    "editorial": "Édition & typo"
+  },
+  "expertises": [
+    {
+      "titre": "Direction artistique",
+      "texte": "Une idée forte, puis chaque support qui la raconte sans la diluer.",
+      "projets": ["delta-festival-branding", "octobre-rose"]
+    },
+    {
+      "titre": "Branding et design system",
+      "texte": "Logo, palette, lettrages, motifs et règles d’usage : une marque qui tient partout.",
+      "projets": ["la-ruche", "delta-festival-branding", "contre-pied"]
+    },
+    {
+      "titre": "Événementiel et signalétique",
+      "texte": "Des lieux que l’on comprend au premier regard et que l’on a envie de photographier.",
+      "projets": ["delta-festival-signaletique", "filigrane"]
+    },
+    {
+      "titre": "Campagne, print et motion",
+      "texte": "De l’affiche au format animé, une même accroche visuelle pour la rue et pour l’écran.",
+      "projets": ["octobre-rose", "sprite-en-fete", "luxe-packshot"]
+    },
+    {
+      "titre": "Packaging et merchandising",
+      "texte": "Des objets que l’on prend en main, que l’on garde et que l’on porte.",
+      "projets": ["enako", "la-ruche", "moon-marseille"]
+    },
+    {
+      "titre": "UI et webdesign",
+      "texte": "Des interfaces avec du caractère, pensées pour l’ordinateur et le mobile.",
+      "projets": ["la-boite-collector"]
+    },
+    {
+      "titre": "Scénographie",
+      "texte": "Le graphisme sort de la page et occupe l’espace, la vitrine, la lumière.",
+      "projets": ["omnidia", "filigrane", "ici-la-bas"]
+    },
+    {
+      "titre": "Création typographique",
+      "texte": "Des lettres dessinées sur mesure quand aucune autre ne convient.",
+      "projets": ["blocos", "multi-languages"]
+    }
+  ]
+}
