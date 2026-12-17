@@ -3,6 +3,9 @@
   const section = document.querySelector(".ouverture"), zone = section.querySelector(".scene");
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
+  // Hors du flux quoi qu'il arrive : le dessin ne doit jamais pouvoir agrandir la section
+  canvas.style.cssText = "position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none";
+  section.style.position = "relative"; section.style.overflow = "hidden";
   const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
   if (!gl) return; // le dessin SVG de secours reste affiché
 
@@ -115,7 +118,7 @@ void main(){
 
   const mesurer = () => {
     const b = section.getBoundingClientRect(), z = zone.getBoundingClientRect(), large = b.width > 760;
-    W = b.width; H = b.height; haut = z.top - b.top; zh = z.height;
+    W = b.width; H = Math.min(b.height, 3000); haut = z.top - b.top; zh = z.height;
     S = large ? Math.min(zh * .98, W * .40) : W * .62;
     dpr = Math.min(devicePixelRatio || 1, 2);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);

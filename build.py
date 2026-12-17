@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Construit le site dans docs/ : python3 build.py
 Textes et design systems : contenu/<projet>.json. Images des galeries : galeries.json."""
-import json, math, pathlib, re, sys
+import hashlib, json, math, pathlib, re, sys
 from html import escape
 
 ICI = pathlib.Path(__file__).parent
@@ -34,6 +34,11 @@ EXPERTISES = [
 
 C = {s: json.loads((ICI / "contenu" / f"{s}.json").read_text(encoding="utf-8")) for s in ORDRE + HORS_GRILLE}
 VIGNETTES = {c["slug"]: c for c in G["_grille"]}
+
+
+def v(f):
+    """Adresse d'un fichier avec son empreinte : le navigateur ne mélange jamais deux versions."""
+    return f"{f}?v={hashlib.md5((SITE / f).read_bytes()).hexdigest()[:8]}"
 
 
 def lum(h):
@@ -88,14 +93,14 @@ def page(titre, desc, corps, base="", style="", classe=""):
 <meta name="description" content="{escape(desc)}">
 <link rel="icon" href="{base}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{base}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{base}style.css">
+<link rel="stylesheet" href="{base}{v("style.css")}">
 </head>
 <body class="{classe}" style="{style}">
 <a class="evite" href="#contenu">Aller au contenu</a>
 <header class="barre"><a class="nom" href="{base}index.html">Inès Delplanque</a>
 <nav aria-label="Principale"><a href="{base}index.html#projets">Projets</a><a class="large" href="{base}index.html#expertises">Expertises</a><a class="large" href="{base}index.html#apropos">À propos</a><a class="contact" href="mailto:{MAIL}">Contact</a></nav></header>
 {corps}
-<script src="{base}site.js"></script>
+<script src="{base}{v("site.js")}"></script>
 </body>
 </html>
 """
@@ -146,7 +151,7 @@ def accueil():
 <div class="coord"><a class="mail" href="mailto:{MAIL}">{MAIL}</a>
 <p><a href="tel:{TEL}">{TEL_AFFICHE}</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a href="{INSTA}" target="_blank" rel="noopener">Instagram</a><span>Lille et Nice</span></p></div>
 </footer>
-<script src="ouverture.js"></script>""", classe="accueil")
+<script src="{v("ouverture.js")}"></script>""", classe="accueil")
 
 
 def rangees(items, cible=2.3):
