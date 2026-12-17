@@ -1,0 +1,97 @@
+{
+ "titre": "Multi-Languages",
+ "discipline": "Création d’affiche & lettrage multiscript",
+ "filtres": [
+  "campagne",
+  "editorial"
+ ],
+ "accroche": "« C’est ouf » rencontre « lai bhari » : deux écritures, une même explosion.",
+ "enjeu": "Faire voyager une expression que les jeunes adorent : « c’est ouf », pour dire que quelque chose est incroyable ou fou. Le message devait se ressentir avant même d’être lu.",
+ "parti_pris": "L’affiche puise dans l’énergie des affiches indiennes, colorées et généreuses en détails. Les lettres se gonflent, les couleurs claquent, et des rayons propulsent « lai bhari » au premier plan.",
+ "deploiement": "L’affiche existe en plusieurs duos de couleurs, imprimée ou mise en situation dans la rue. Une série de collages plus denses prolonge l’univers.",
+ "competences": [
+  "Création d’affiche",
+  "Lettrage",
+  "Typographie multiscript",
+  "Couleur",
+  "Composition",
+  "Déclinaison graphique",
+  "Mise en situation"
+ ],
+ "livrables": [
+  "Affiche « C’est ouf »",
+  "Variantes de couleurs",
+  "Tirage imprimé",
+  "Série de collages",
+  "Mises en situation urbaines"
+ ],
+ "en": "“C’est ouf” is what young French people say when something is incredible, or crazy. This poster takes the phrase travelling and pairs it with “lai bhari”. It borrows its energy from Indian posters, known for their colour and rich detail. Letters swell, colours clash on purpose, and rays push “lai bhari” to the front. The poster comes in several colour pairs, shown in print and in street settings, with a series of denser collages that takes the world further.",
+ "theme": {
+  "fond": "#e51c04",
+  "encre": "#ffffff",
+  "accent": "#31c0ce"
+ },
+ "couverture": 2,
+ "systeme": {
+  "principe": "Deux couleurs qui vibrent, des rayons, et des lettres qui remplissent tout.",
+  "palette": [
+   {
+    "nom": "Rouge piment",
+    "hex": "#e51c04",
+    "role": "Couleur dominante"
+   },
+   {
+    "nom": "Turquoise",
+    "hex": "#31c0ce",
+    "role": "Contraste direct"
+   },
+   {
+    "nom": "Bleu pétrole",
+    "hex": "#0385a5",
+    "role": "Turquoise imprimé"
+   },
+   {
+    "nom": "Violet",
+    "hex": "#580594",
+    "role": "Variante nocturne"
+   },
+   {
+    "nom": "Magenta",
+    "hex": "#be0186",
+    "role": "Variante pop"
+   },
+   {
+    "nom": "Indigo",
+    "hex": "#1e0ba9",
+    "role": "Fond des variantes"
+   }
+  ],
+  "lettrage": {
+   "titre": "Lettres gonflées",
+   "note": "Des capitales souples et pleines qui s’étirent pour épouser la courbe des rayons.",
+   "img": "ds-multi-languages-1.webp"
+  },
+  "motifs": [
+   {
+    "titre": "Le bloc devanagari",
+    "note": "« Lai bhari » devient une masse compacte, bordée d’un filet qui la détache du fond.",
+    "img": "ds-multi-languages-2.webp"
+   },
+   {
+    "titre": "La bordure",
+    "note": "Fleurs, étoiles et phrases courtes encadrent l’image comme un tissu imprimé.",
+    "img": "ds-multi-languages-3.webp"
+   },
+   {
+    "titre": "Les duos de couleurs",
+    "note": "Même dessin, autre humeur : la composition tient dans toutes les gammes.",
+    "img": "ds-multi-languages-4.webp"
+   }
+  ],
+  "regles": [
+   "Deux couleurs dominantes par affiche, toujours très contrastées.",
+   "Les rayons partent du centre et mènent au mot clé.",
+   "La bordure parle aussi : elle porte du texte, pas seulement du décor."
+  ]
+ }
+}

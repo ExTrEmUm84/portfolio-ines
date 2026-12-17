@@ -1,0 +1,93 @@
+{
+ "titre": "Moon Marseille",
+ "discipline": "Direction artistique merch & illustration",
+ "filtres": [
+  "branding",
+  "packaging"
+ ],
+ "accroche": "Le savon de Marseille passe sous la douche, et finit sur un t-shirt.",
+ "enjeu": "Créer un visuel qui colle à l’esprit de Moon Marseille : du fun, de la culture locale et du soleil. Il fallait un symbole que tout le monde reconnaît, sans tomber dans la carte postale.",
+ "parti_pris": "Le savon de Marseille, donc, mais détourné avec humour. Des personnages tout en courbes se savonnent dans une scène un peu folle. Un trait bleu, des bulles roses, et l’affaire est dans le sac.",
+ "deploiement": "L’illustration prend le dos du t-shirt, un petit motif signe la poitrine, et le savon MM s’installe sur le tote bag. Des stickers et des bandeaux d’informations façon étiquette complètent l’univers.",
+ "competences": [
+  "Direction artistique",
+  "Illustration",
+  "Design textile",
+  "Merchandising",
+  "Création de logotype",
+  "Déclinaison produit",
+  "Storytelling de marque"
+ ],
+ "livrables": [
+  "T-shirt illustré",
+  "Tote bag",
+  "Sticker Savon",
+  "Sticker Bulles",
+  "Monogramme MM",
+  "Bandeaux façon étiquette"
+ ],
+ "en": "Moon Marseille needed a visual that felt like the city: fun, local culture and plenty of sun. The answer is a symbol everyone knows, Marseille soap, treated with humour. Curvy characters lather up together in a slightly wild scene, drawn with a blue line and pink bubbles. The illustration fills the back of a T-shirt, a small motif signs the chest, and the MM soap bar lands on a tote bag. Stickers and label-style strips of information complete the collection.",
+ "theme": {
+  "fond": "#000bfc",
+  "encre": "#fcfcfd",
+  "accent": "#fb56d3"
+ },
+ "couverture": 1,
+ "systeme": {
+  "principe": "Un trait bleu, des bulles roses, et toujours un clin d’œil à Marseille.",
+  "palette": [
+   {
+    "nom": "Bleu électrique",
+    "hex": "#000bfc",
+    "role": "Trait et aplats"
+   },
+   {
+    "nom": "Rose bulle",
+    "hex": "#fb56d3",
+    "role": "Mousse et accents"
+   },
+   {
+    "nom": "Blanc savon",
+    "hex": "#fcfcfd",
+    "role": "Textile et contours"
+   },
+   {
+    "nom": "Bleu ciel",
+    "hex": "#83a3ba",
+    "role": "Ambiance photo"
+   },
+   {
+    "nom": "Sable",
+    "hex": "#a48569",
+    "role": "Ambiance photo"
+   }
+  ],
+  "lettrage": {
+   "titre": "Savon, en deux voix",
+   "note": "Une italique ronde et gourmande pour crier, des capitales étroites et espacées pour signer.",
+   "img": "ds-moon-marseille-1.webp"
+  },
+  "motifs": [
+   {
+    "titre": "Les savonneurs",
+    "note": "Des corps souples, un trait épais, aucun visage trop sérieux.",
+    "img": "ds-moon-marseille-2.webp"
+   },
+   {
+    "titre": "Le savon MM",
+    "note": "Le monogramme s’inscrit dans un pain de savon qui mousse sur les coins.",
+    "img": "ds-moon-marseille-3.webp"
+   },
+   {
+    "titre": "Les bulles",
+    "note": "Un nuage de ronds bleus qui vit seul, en sticker.",
+    "img": "ds-moon-marseille-4.webp"
+   }
+  ],
+  "regles": [
+   "Deux encres, bleu et rose, sur un support clair.",
+   "Chaque sticker garde son contour blanc pour vivre sur tous les fonds.",
+   "Le grand dessin se place au dos, le petit signe devant."
+  ]
+ }
+}

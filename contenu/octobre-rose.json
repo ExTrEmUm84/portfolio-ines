@@ -1,0 +1,92 @@
+{
+ "titre": "Octobre Rose",
+ "discipline": "Direction artistique de campagne",
+ "filtres": [
+  "campagne",
+  "digital"
+ ],
+ "accroche": "Le ruban rose monte le son : une campagne qui ne passe pas inaperçue.",
+ "enjeu": "Octobre Rose revient chaque année, avec des codes que tout le monde connaît. L’enjeu : attirer l’attention à nouveau et toucher un maximum de personnes.",
+ "parti_pris": "Le ruban quitte son dessin sage. Il se déforme, se multiplie et envahit l’affiche dans un rose flashy. En face, des personnages tout en rondeur apportent la tendresse et la solidarité.",
+ "deploiement": "La campagne existe en affiche fixe et animée, et en format vertical pour mobile. Stickers et tatouages éphémères font circuler le message au quotidien.",
+ "competences": [
+  "Direction artistique",
+  "Campagne de sensibilisation",
+  "Motion design",
+  "Affiche",
+  "Illustration",
+  "Contenu social media",
+  "Déclinaison multi-supports"
+ ],
+ "livrables": [
+  "Affiche",
+  "Affiche animée",
+  "Story animée",
+  "Stickers",
+  "Affichage mural"
+ ],
+ "en": "Pink October returns every year with codes everyone knows. The challenge was to catch the eye again and reach as many people as possible. Here the ribbon leaves its well-behaved shape: it warps, multiplies and takes over the poster in a flashy pink. Opposite, soft and rounded characters bring tenderness and solidarity. The campaign lives as a still and animated poster and as a vertical format for phones, while stickers and temporary tattoos carry the message into everyday life.",
+ "theme": {
+  "fond": "#e600b0",
+  "encre": "#000000",
+  "accent": "#f7bfe5"
+ },
+ "couverture": 3,
+ "systeme": {
+  "principe": "Un rose qui interpelle, des personnages qui rassemblent.",
+  "palette": [
+   {
+    "nom": "Rose alerte",
+    "hex": "#e600b0",
+    "role": "Couleur de tête"
+   },
+   {
+    "nom": "Magenta profond",
+    "hex": "#910159",
+    "role": "Titres"
+   },
+   {
+    "nom": "Rose tendre",
+    "hex": "#f7bfe5",
+    "role": "Stickers et fonds"
+   },
+   {
+    "nom": "Rose trait",
+    "hex": "#ea6abe",
+    "role": "Dessin au trait"
+   },
+   {
+    "nom": "Noir",
+    "hex": "#000000",
+    "role": "Messages"
+   }
+  ],
+  "lettrage": {
+   "titre": "Le bloc et la boucle",
+   "note": "Capitales hautes et compactes, traversées par un script tout en boucles. La force et la douceur dans le même titre.",
+   "img": "ds-octobre-rose-1.webp"
+  },
+  "motifs": [
+   {
+    "titre": "Le ruban déformé",
+    "note": "Le symbole est étiré et répété jusqu’à devenir une matière vibrante.",
+    "img": "ds-octobre-rose-2.webp"
+   },
+   {
+    "titre": "Le personnage",
+    "note": "Une silhouette ronde, un trait unique, un geste amical.",
+    "img": "ds-octobre-rose-3.webp"
+   },
+   {
+    "titre": "La solidarité",
+    "note": "Le même trait, un autre geste : la famille de stickers peut grandir.",
+    "img": "ds-octobre-rose-4.webp"
+   }
+  ],
+  "regles": [
+   "Le rose occupe toujours la plus grande surface.",
+   "Un seul mot en script par titre.",
+   "Le message reste en noir, en capitales."
+  ]
+ }
+}

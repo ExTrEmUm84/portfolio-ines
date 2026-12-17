@@ -1,0 +1,88 @@
+{
+ "titre": "Enako",
+ "discipline": "Packaging & identité de marque boisson",
+ "filtres": [
+  "packaging",
+  "branding"
+ ],
+ "accroche": "Une étiquette blanche, un nom géant, des dégradés de fruit : la fraîcheur se lit avant de se goûter.",
+ "enjeu": "Enako est une boisson pensée autour du naturel. Son packaging devait montrer la pureté et la transparence des ingrédients au premier regard.",
+ "parti_pris": "Le fond reste blanc, presque nu. Le nom grimpe à la verticale en lettres rondes, dans un dégradé pêche ou violet. À côté, une grille fine range les ingrédients et les informations comme une fiche claire.",
+ "deploiement": "Le même dessin habille la canette et la bouteille. Les mises en scène le plongent dans le froid, la nuit et les fruits pour lui donner une vraie présence de campagne.",
+ "competences": [
+  "Design packaging",
+  "Identité de marque",
+  "Création d’étiquette",
+  "Hiérarchie de l’information",
+  "Déclinaison de gamme",
+  "Mise en scène produit",
+  "Image générative"
+ ],
+ "livrables": [
+  "Canette 25 cl",
+  "Étiquette de bouteille",
+  "Deux variantes de couleur",
+  "Pictogrammes d’ingrédients",
+  "Visuels produit",
+  "Visuels lifestyle"
+ ],
+ "en": "Enako is a drink built around natural ingredients, and its packaging had to say so at first glance. The background stays white, almost bare. The name climbs the can in round, generous letters, filled with a peach or violet gradient. Beside it, a fine grid sorts ingredients and product facts like a clear index card. The same design dresses both can and bottle, then steps into ice, night light and fresh fruit for product and lifestyle images with real campaign presence.",
+ "theme": {
+  "fond": "#fc9305",
+  "encre": "#04060a",
+  "accent": "#ab72b0"
+ },
+ "couverture": 4,
+ "systeme": {
+  "principe": "Du blanc pour la pureté, un dégradé pour le goût, une grille pour la clarté.",
+  "palette": [
+   {
+    "nom": "Blanc givré",
+    "hex": "#d1cdd4",
+    "role": "Fond d’étiquette"
+   },
+   {
+    "nom": "Pêche",
+    "hex": "#fc9342",
+    "role": "Dégradé du nom"
+   },
+   {
+    "nom": "Orange vif",
+    "hex": "#fc9305",
+    "role": "Accent fruité"
+   },
+   {
+    "nom": "Violet fruit",
+    "hex": "#ab72b0",
+    "role": "Seconde variante"
+   },
+   {
+    "nom": "Noir nuit",
+    "hex": "#04060a",
+    "role": "Textes et filets"
+   }
+  ],
+  "lettrage": {
+   "titre": "Rondeurs à la verticale",
+   "note": "Des bas de casse épais aux pleins et déliés marqués. Le nom occupe toute la hauteur et passe sous la grille.",
+   "img": "ds-enako-1.webp"
+  },
+  "motifs": [
+   {
+    "titre": "Deux dégradés",
+    "note": "Pêche ou violet : la couleur du nom change, la structure reste.",
+    "img": "ds-enako-2.webp"
+   },
+   {
+    "titre": "Froid et vapeur",
+    "note": "Glaçons, gouttes et fumée installent la fraîcheur autour du blanc.",
+    "img": "ds-enako-3.webp"
+   }
+  ],
+  "regles": [
+   "Le fond d’étiquette reste toujours blanc.",
+   "Un seul dégradé par produit.",
+   "Les informations vivent dans la grille, en noir."
+  ]
+ }
+}
