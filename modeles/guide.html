@@ -1,0 +1,283 @@
+<main id="contenu" class="guide">
+  <header class="guide-tete">
+    <h1>Guide de prise en main</h1>
+    <p>
+      Textes, photos et couleurs se modifient depuis un navigateur, sans rien installer. Chaque
+      modification enregistrée met le site à jour en une minute environ.
+    </p>
+  </header>
+  <section class="guide-zips" aria-label="Téléchargements">
+    <a href="$depot/releases/latest/download/portfolio-ines-site.zip">
+      <b>Le site</b>
+      <span>Prêt à déposer chez un hébergeur</span>
+      <span class="bouton">Télécharger le zip, 41 Mo</span>
+    </a>
+    <a href="$depot/releases/latest/download/portfolio-ines-code.zip">
+      <b>Le code</b>
+      <span>Contenus, modèles et images à modifier</span>
+      <span class="bouton">Télécharger le zip, 41 Mo</span>
+    </a>
+    <a href="$depot">
+      <b>Le projet</b>
+      <span>Toujours à jour, avec l’historique</span>
+      <span class="bouton">Ouvrir sur GitHub</span>
+    </a>
+  </section>
+  <div class="guide-corps">
+    <nav aria-label="Sommaire du guide">
+      <a href="#reprendre">Reprendre le site</a>
+      <a href="#modifier">Modifier le contenu</a>
+      <a href="#assistant">Claude ou Codex</a>
+      <a href="#hebergement">Hébergement</a>
+      <a href="#domaine">Nom de domaine</a>
+      <a href="#google">Ouvrir à Google</a>
+      <a href="#developpeur">Développeur</a>
+    </nav>
+    <div class="guide-texte">
+      <section id="reprendre">
+        <h2>Reprendre le site à votre nom</h2>
+        <p>
+          Le code est rangé sur GitHub, un service gratuit qui garde l’historique de chaque
+          modification. Le transfert vous en rend propriétaire, sans rien reconstruire.
+        </p>
+        <ol>
+          <li>
+            Créez un compte gratuit sur <a href="https://github.com/signup">github.com</a>. Votre
+            identifiant apparaîtra dans l’adresse du site : choisissez-le simple.
+          </li>
+          <li>Envoyez cet identifiant à la personne qui gère le projet : elle lance le transfert.</li>
+          <li>
+            Acceptez le transfert depuis l’e-mail de GitHub. L’invitation expire après 24 heures.
+          </li>
+          <li>
+            Dans le projet, ouvrez <b>Settings</b>, puis <b>Pages</b>, et vérifiez que
+            <b>Source</b> indique <b>GitHub Actions</b>.
+          </li>
+          <li>
+            Ouvrez l’onglet <b>Actions</b>, choisissez <b>Publier le site</b>, puis
+            <b>Run workflow</b>.
+          </li>
+        </ol>
+        <p>
+          Le site est alors à l’adresse <code>votre-identifiant.github.io/portfolio-ines</code>.
+          L’ancienne adresse ne redirige pas vers la nouvelle : faites le transfert avant de
+          diffuser le lien.
+        </p>
+      </section>
+      <section id="modifier">
+        <h2>Modifier le contenu</h2>
+        <dl>
+          <div>
+            <dt>Présentation, à propos, contact, expertises</dt>
+            <dd><code>contenu/site.json</code></dd>
+          </div>
+          <div>
+            <dt>Ordre des projets sur l’accueil</dt>
+            <dd><code>contenu/site.json</code>, liste <code>ordre_des_projets</code></dd>
+          </div>
+          <div>
+            <dt>Textes, couleurs et photos d’un projet</dt>
+            <dd><code>contenu/projets/nom-du-projet.json</code></dd>
+          </div>
+          <div>
+            <dt>Photos et vidéos</dt>
+            <dd><code>public/img</code></dd>
+          </div>
+        </dl>
+        <h3>Changer un texte</h3>
+        <ol>
+          <li>Ouvrez le fichier sur GitHub et cliquez sur le crayon.</li>
+          <li>
+            Modifiez le texte entre les guillemets, sans toucher aux guillemets ni aux virgules.
+          </li>
+          <li>Cliquez sur <b>Commit changes</b>. Le site se met à jour tout seul.</li>
+        </ol>
+        <h3>Ajouter une photo</h3>
+        <ol>
+          <li>
+            Préparez l’image en WebP ou en JPG, à 1 400 pixels de large environ, avec un nom sans
+            espace ni accent.
+          </li>
+          <li>
+            Dans <code>public/img</code>, cliquez sur <b>Add file</b>, puis <b>Upload files</b>.
+          </li>
+          <li>
+            Dans le fichier du projet, ajoutez une ligne à la liste <code>visuels</code>, avec les
+            dimensions de l’image en pixels :
+          </li>
+        </ol>
+        <pre><code>{ "fichier": "enako-06.webp", "largeur": 1400, "hauteur": 1050 }</code></pre>
+        <p>Chaque ligne se termine par une virgule, sauf la dernière de la liste.</p>
+        <h3>Ajouter un projet</h3>
+        <ol>
+          <li>Envoyez les images du projet dans <code>public/img</code>.</li>
+          <li>
+            Dans <code>contenu/projets</code>, créez un fichier en copiant celui d’un projet proche.
+            Son nom devient l’adresse de la page : <code>mon-projet.json</code> donne
+            <code>projets/mon-projet.html</code>.
+          </li>
+          <li>Remplacez les textes, les couleurs et les noms d’images.</li>
+          <li>
+            Ajoutez <code>"mon-projet"</code> à la liste <code>ordre_des_projets</code> de
+            <code>contenu/site.json</code>.
+          </li>
+        </ol>
+        <h3>En cas d’erreur</h3>
+        <p>
+          Si un fichier contient une erreur, le site en ligne reste dans sa version précédente.
+          L’onglet <b>Actions</b> montre une croix rouge : cliquez dessus pour lire ce qu’il faut
+          corriger. Le bouton <b>History</b> d’un fichier donne accès à ses anciennes versions.
+        </p>
+      </section>
+      <section id="assistant">
+        <h2>Continuer avec Claude ou Codex</h2>
+        <p>
+          Le projet contient des consignes prêtes pour un assistant : <code>CLAUDE.md</code> pour
+          Claude Code, <code>AGENTS.md</code> pour Codex. Il les lit tout seul et connaît la
+          structure du site, le style visuel et les règles de rédaction.
+        </p>
+        <ol>
+          <li>
+            Installez <a href="https://claude.com/claude-code">Claude Code</a> ou
+            <a href="https://openai.com/codex">Codex</a>.
+          </li>
+          <li>
+            Ouvrez le projet depuis GitHub, ou le dossier décompressé du zip « Le code ». Pour mettre
+            en ligne, il faut passer par GitHub.
+          </li>
+          <li>Décrivez ce que vous voulez, comme à une personne.</li>
+        </ol>
+        <p>Quelques demandes pour commencer :</p>
+        <ul class="guide-demandes">
+          <li>
+            « Ajoute un projet avec les images de ce dossier. Pose-moi les questions qu’il te
+            faut. »
+          </li>
+          <li>« Remplace la photo de couverture d’Enako par celle-ci. »</li>
+          <li>« Rends l’animation de l’accueil plus lente. »</li>
+          <li>« Montre-moi le résultat avant de mettre en ligne. »</li>
+        </ul>
+      </section>
+      <section id="hebergement">
+        <h2>Choisir un hébergement</h2>
+        <p>
+          Le plus simple est de garder GitHub Pages : c’est gratuit, déjà réglé, et mis à jour tout
+          seul. Le seul achat utile est un nom de domaine à votre nom.
+        </p>
+        <dl>
+          <div>
+            <dt>GitHub Pages, en place</dt>
+            <dd>
+              Gratuit, mise à jour automatique. Le projet doit rester public et la vente en ligne
+              n’est pas autorisée.
+            </dd>
+          </div>
+          <div>
+            <dt>Netlify</dt>
+            <dd>
+              Offre gratuite. Décompressez le zip du site et glissez le dossier sur
+              <a href="https://app.netlify.com/drop">leur page de dépôt</a>.
+            </dd>
+          </div>
+          <div>
+            <dt>Hébergeur classique</dt>
+            <dd>
+              Sur abonnement, chez OVHcloud, Gandi ou Ionos par exemple. Décompressez le zip du site
+              et envoyez son contenu dans <code>www</code> ou <code>public_html</code> avec un
+              logiciel FTP comme FileZilla.
+            </dd>
+          </div>
+        </dl>
+        <p>
+          Les zips correspondent au site du jour de la livraison. Hors de GitHub, chaque modification
+          demande de reconstruire le site et de le renvoyer.
+        </p>
+      </section>
+      <section id="domaine">
+        <h2>Brancher un nom de domaine</h2>
+        <p>À faire après le transfert du projet, si vous gardez GitHub Pages.</p>
+        <ol>
+          <li>Achetez le domaine, par exemple chez Gandi ou OVHcloud.</li>
+          <li>
+            Sur GitHub, ouvrez <b>Settings</b>, puis <b>Pages</b>, et saisissez le domaine dans
+            <b>Custom domain</b>.
+          </li>
+          <li>Chez le vendeur du domaine, ouvrez la zone DNS et ajoutez ces lignes :</li>
+        </ol>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Type</th>
+              <th scope="col">Nom</th>
+              <th scope="col">Valeur</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>A</td>
+              <td>@</td>
+              <td>185.199.108.153</td>
+            </tr>
+            <tr>
+              <td>A</td>
+              <td>@</td>
+              <td>185.199.109.153</td>
+            </tr>
+            <tr>
+              <td>A</td>
+              <td>@</td>
+              <td>185.199.110.153</td>
+            </tr>
+            <tr>
+              <td>A</td>
+              <td>@</td>
+              <td>185.199.111.153</td>
+            </tr>
+            <tr>
+              <td>CNAME</td>
+              <td>www</td>
+              <td>votre-identifiant.github.io.</td>
+            </tr>
+          </tbody>
+        </table>
+        <ol start="4">
+          <li>
+            Supprimez les autres lignes A et AAAA du nom <code>@</code> et l’ancienne ligne
+            <code>www</code>. Gardez les lignes MX : elles servent aux e-mails.
+          </li>
+          <li>
+            Attendez la prise en compte, jusqu’à 24 heures, puis cochez <b>Enforce HTTPS</b> sur la
+            page de l’étape 2.
+          </li>
+        </ol>
+        <p>
+          Gardez l’ancien site en ligne jusqu’à ce que le domaine fonctionne, puis mettez à jour le
+          lien sur Instagram, LinkedIn et votre CV.
+        </p>
+      </section>
+      <section id="google">
+        <h2>Ouvrir le site à Google</h2>
+        <p>
+          Le site est masqué des moteurs de recherche le temps de la relecture. Pour l’ouvrir, dans
+          <code>contenu/site.json</code>, remplacez <code>"visible_sur_google": false</code> par
+          <code>"visible_sur_google": true</code>. L’apparition dans les résultats peut prendre
+          plusieurs jours. Cette page de guide, elle, reste toujours masquée.
+        </p>
+      </section>
+      <section id="developpeur">
+        <h2>Pour un développeur</h2>
+        <p>
+          Site statique, sans framework ni base de données. <code>build.py</code> vérifie les
+          contenus, assemble les modèles et écrit le résultat dans <code>dist</code>. Python 3.12 ou
+          plus récent suffit.
+        </p>
+        <pre><code>python3 build.py
+python3 -m http.server 8000 --directory dist</code></pre>
+        <p>Contrôle du code, avec Node.js et Ruff installés :</p>
+        <pre><code>npm install
+npm run lint
+ruff check build.py</code></pre>
+      </section>
+    </div>
+  </div>
+</main>

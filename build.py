@@ -360,8 +360,24 @@ def projet_suivant(slug, site, projets):
     }
 
 
-def page(site, titre, description, contenu, scripts, base="", style="", classe=""):
-    robots = "" if site["visible_sur_google"] else '<meta name="robots" content="noindex" />'
+def page(
+    site,
+    titre,
+    description,
+    contenu,
+    scripts=(),
+    base="",
+    style="",
+    classe="",
+    feuilles=(),
+    masquee=False,
+):
+    visible = site["visible_sur_google"] and not masquee
+    robots = "" if visible else '<meta name="robots" content="noindex" />'
+    liens = "\n".join(
+        f'<link rel="stylesheet" href="{base}{avec_empreinte(f"css/{feuille}")}" />'
+        for feuille in ("style.css", *feuilles)
+    )
     balises = "\n".join(
         f'<script src="{base}{avec_empreinte(f"js/{script}")}"></script>' for script in scripts
     )
@@ -371,7 +387,7 @@ def page(site, titre, description, contenu, scripts, base="", style="", classe="
         description=escape(description),
         robots=robots,
         base=base,
-        css=avec_empreinte("css/style.css"),
+        styles=liens,
         classe=classe,
         style=style,
         nom=escape(site["nom"]),
@@ -456,6 +472,17 @@ def page_projet(slug, site, projets):
     )
 
 
+def page_guide(site):
+    return page(
+        site,
+        f"Guide de prise en main | {site['nom']}",
+        "Modifier le site, choisir un hébergement et brancher un nom de domaine.",
+        modele("guide.html", depot=site["depot"]),
+        feuilles=["guide.css"],
+        masquee=True,
+    )
+
+
 def construire():
     site, projets = charger()
     verifier(site, projets)
@@ -463,6 +490,7 @@ def construire():
     shutil.copytree(PUBLIC, SORTIE, ignore=shutil.ignore_patterns(".DS_Store"))
     (SORTIE / "projets").mkdir()
     (SORTIE / "index.html").write_text(page_accueil(site, projets), encoding="utf-8")
+    (SORTIE / "guide.html").write_text(page_guide(site), encoding="utf-8")
     for slug in projets:
         html = page_projet(slug, site, projets)
         (SORTIE / "projets" / f"{slug}.html").write_text(html, encoding="utf-8")

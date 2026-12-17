@@ -2,6 +2,8 @@
 
 Site statique sans framework. Un script Python assemble les contenus et les modèles dans `dist/`.
 
+Guide complet pour modifier et héberger le site : [guide.html](https://extremum84.github.io/portfolio-ines/guide.html). Archives à télécharger : [dernière version](../../releases/latest).
+
 ## Structure
 
 | Emplacement                 | Rôle                                                        |
@@ -12,6 +14,8 @@ Site statique sans framework. Un script Python assemble les contenus et les mod�
 | `public/css/`, `public/js/` | Styles et interactions                                      |
 | `modeles/`                  | Structure HTML des pages                                    |
 | `build.py`                  | Vérifie les contenus et génère le site                      |
+
+Consignes pour Claude Code et Codex : `CLAUDE.md` et `AGENTS.md`.
 
 ## Commandes
 

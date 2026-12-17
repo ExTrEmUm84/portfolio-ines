@@ -1,0 +1,218 @@
+.guide-tete {
+  padding: 110px var(--gouttiere) clamp(28px, 3vw, 48px);
+}
+
+.guide-tete h1 {
+  font-size: clamp(56px, 10.5vw, 190px);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+}
+
+.guide-tete p {
+  max-width: 34em;
+  margin-top: clamp(20px, 2.5vw, 40px);
+  font-size: clamp(19px, 1.7vw, 27px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.guide-zips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--violet);
+  color: #000;
+}
+
+.guide-zips > a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(24px, 2.6vw, 44px) var(--gouttiere);
+  border-left: 2px solid #000;
+}
+
+.guide-zips > a:first-child {
+  border-left: 0;
+}
+
+.guide-zips b {
+  font-size: clamp(38px, 4.4vw, 76px);
+  font-stretch: 72%;
+  font-weight: 640;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.guide-zips span {
+  margin-top: 10px;
+}
+
+.guide-zips .bouton {
+  flex: none;
+  margin-top: 28px;
+  border-color: #000;
+}
+
+.guide-zips > a:hover .bouton {
+  background: #000;
+  color: #fff;
+}
+
+.guide-corps {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: clamp(24px, 3.5vw, 64px);
+  padding: clamp(48px, 6vw, 110px) var(--gouttiere);
+}
+
+.guide-corps nav {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  font-weight: 560;
+}
+
+.guide-corps nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.guide-corps nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.guide-texte section {
+  padding: 28px 0 clamp(40px, 4vw, 72px);
+  border-top: 2px solid;
+  scroll-margin-top: 0;
+}
+
+.guide-texte h2 {
+  margin-bottom: 20px;
+  font-size: clamp(38px, 4.6vw, 80px);
+}
+
+.guide-texte h3 {
+  margin: 40px 0 12px;
+  font-size: clamp(26px, 2.2vw, 36px);
+}
+
+.guide-texte p,
+.guide-texte ol {
+  max-width: 42em;
+}
+
+.guide-texte section a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.guide-texte ol {
+  margin: 16px 0;
+  padding-left: 1.5em;
+}
+
+.guide-texte li {
+  margin-bottom: 10px;
+  padding-left: 0.4em;
+}
+
+.guide-texte li::marker {
+  font-weight: 640;
+}
+
+.guide-texte code {
+  padding: 0.1em 0.35em;
+  background: #e9dcff;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+.guide-texte pre {
+  max-width: 48em;
+  margin: 16px 0;
+  padding: 18px 20px;
+  overflow-x: auto;
+  background: var(--noir);
+  color: #fff;
+}
+
+.guide-texte pre code {
+  padding: 0;
+  background: none;
+  overflow-wrap: normal;
+}
+
+.guide-texte dl {
+  margin: 24px 0;
+}
+
+.guide-texte dl > div {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 4px 32px;
+  padding: 14px 0;
+  border-top: 1px solid #b9b9b9;
+}
+
+.guide-texte dt {
+  font-weight: 600;
+}
+
+.guide-texte dd {
+  margin: 0;
+}
+
+.guide-texte table {
+  width: 100%;
+  max-width: 42em;
+  margin: 16px 0;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-texte th,
+.guide-texte td {
+  padding: 10px 16px 10px 0;
+  border-bottom: 1px solid #b9b9b9;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+@media (width <= 760px) {
+  .guide-zips,
+  .guide-corps,
+  .guide-texte dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-zips > a {
+    border-top: 2px solid #000;
+    border-left: 0;
+  }
+
+  .guide-zips > a:first-child {
+    border-top: 0;
+  }
+
+  .guide-corps nav {
+    position: static;
+  }
+}
+
+.guide-demandes {
+  display: grid;
+  gap: 10px;
+  max-width: 42em;
+  margin-top: 16px;
+}
+
+.guide-texte .guide-demandes li {
+  margin: 0;
+  padding: 14px 18px;
+  background: #e9dcff;
+  font-weight: 540;
+}
