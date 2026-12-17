@@ -154,6 +154,27 @@ details p{max-width:44em;margin-top:8px}
 .suite:hover b{transform:translateX(.12em)}
 .suite span{display:block}
 
+.agrandir{display:block;width:100%;overflow:hidden;cursor:zoom-in}
+.agrandir img,.agrandir video{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.agrandir:hover img,.agrandir:hover video{transform:scale(1.03)}
+.agrandir:focus-visible{outline-offset:-5px;outline-color:var(--violet)}
+.carrousel{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:var(--fond);color:var(--encre)}
+.carrousel[open]{animation:ouvre .3s ease-out}
+@keyframes ouvre{from{opacity:0}}
+.piste{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none;outline:0}
+.piste::-webkit-scrollbar{display:none}
+.vue{flex:0 0 100%;display:grid;place-items:center;height:100%;scroll-snap-align:center;scroll-snap-stop:always;cursor:zoom-out}
+.vue img,.vue video{width:min(100vw - 2*var(--bx),(100dvh - 2*var(--by))*var(--r));height:auto;cursor:default}
+.carrousel{--bx:92px;--by:72px}
+.carrousel>button{position:absolute;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--encre);color:var(--fond);transition:transform .2s}
+.carrousel>button:hover{transform:scale(1.1)}
+.carrousel>button:focus-visible{outline-color:var(--encre)}
+.carrousel .fermer{top:12px;right:18px;width:48px;height:48px}
+.carrousel .prec{left:18px;top:calc(50% - 28px)}
+.carrousel .suiv{right:18px;top:calc(50% - 28px)}
+.rangn{position:absolute;top:22px;left:var(--g);font-weight:560;font-variant-numeric:tabular-nums}
+.seul .prec,.seul .suiv,.seul .rangn{display:none}
+
 @media (max-width:1000px){
   .expertises li{grid-template-columns:1fr 1fr}
   .expertises h3{grid-column:1/-1}
@@ -184,4 +205,10 @@ details p{max-width:44em;margin-top:8px}
   .supports{flex-wrap:wrap}.supports li{flex:1 1 30%}
   .rang{display:grid;max-width:none!important}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media (max-width:760px){
+  .carrousel{--bx:0px;--by:84px}
+  .carrousel .prec,.carrousel .suiv{top:auto;bottom:14px}
+  .carrousel .prec{left:calc(50% - 64px)}
+  .carrousel .suiv{right:calc(50% - 64px)}
+}
+@media (prefers-reduced-motion:reduce){.carrousel[open]{animation:none}html{scroll-behavior:auto}*{transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
